@@ -1,0 +1,15 @@
+﻿催化实验教学平台 · 离线版
+
+先把整个压缩包解压到电脑，再双击对应的网页文件。建议使用 Edge 或 Chrome。
+文献处理  literature/index.html
+教师复核  assessment/index.html
+学生练习  assessment/student.html
+
+文献工作台中先选择 Cu–Zn 或 NH₃-SCR 示例，核对来源、反应条件与单位，确认后导出记录。
+教师评分台中选择“开始复核”，检查 D003 的预测误差和吸附能。
+学生实验单中选择“载入模拟作业”，导出个人作业后可在教师端新建教学练习班级导入。
+这三个页面均可在断网状态下练习。若浏览器限制本地文件暂存，请及时导出，切换页面前先保存。
+不要拆开 assessment 目录中的文件。所有示例均为模拟数据，请勿录入真实学生的个人信息或成绩。
+
+评分平台源码 https://github.com/yuanqin111/catalyst-assessment
+评分平台许可见 assessment/LICENSE。

@@ -1,0 +1,714 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="description" content="催化实验评分平台 · 教师评分台。通过模拟作业体验模型预测与 DFT 计算的自动初评和教师复核。"><meta name="robots" content="noindex,nofollow"><title>催化实验评分平台（教学版） · 教师评分台 · 机器初评与人工复核</title>
+<style>
+*{box-sizing:border-box} :root{--bg:#f5f6fa;--fg:#192641;--dim:#66738a;--line:#e3e7ef;--blue:#384bd0;--wash:#edf0ff;--green:#10775d;--ink:#17233f;--shadow:0 2px 5px #22325203}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+input,select,button,textarea{font:inherit;color:inherit;line-height:1.5}
+button,select,summary{cursor:pointer}button,a,input,textarea,select{outline-offset:3px;outline-color:var(--blue)}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:9px;border:1px solid #dce1eb;background:white;min-height:37px;padding:7px 14px;white-space:nowrap;font-weight:500;transition:background .12s}button:hover{background:#f3f5ff;border-color:#c6cdf3}button:disabled{opacity:.45;cursor:default}.primary{background:var(--blue);border-color:var(--blue);color:white;box-shadow:0 2px 3px #334cc51a}.primary:hover{background:#2a3cb6;border-color:#2a3cb6}.link{color:var(--blue);border:0;background:none;padding:4px 8px;min-height:28px;font-weight:600}.warn{color:#a03728}.ico{height:18px;width:18px;flex-shrink:0;vertical-align:-4px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+h1,h2,h3,p{margin:0}h1{font-size:26px;letter-spacing:-.6px;line-height:1.38}h2{font-size:16px;line-height:1.5}h3{font-size:14px}p{line-height:1.8}.muted,small{color:var(--dim)}small,.small{font-size:12px}.stack{display:grid;gap:16px;min-width:0}.row,.between,.actions,.brand,.nav{display:flex;align-items:center;gap:10px}.between{justify-content:space-between;flex-wrap:wrap}.actions{flex-wrap:wrap;gap:9px}.grow{flex:1;min-width:0}.gap{margin-top:16px}.space{margin:20px 0}.above{margin-bottom:14px}
+.side{width:208px;background:#14213d;color:#fff;position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;padding:29px 16px 18px;z-index:2;overflow-y:auto}
+.brand{padding:0 7px;gap:11px}.brand svg{width:39px;height:42px}.brand strong{font-size:17px;letter-spacing:.6px}.brand small{display:block;color:#a5b6df;font-size:10px;letter-spacing:1.7px;font-weight:600}
+.labelnav{font-size:11px;color:#90a1c3;margin:38px 13px 11px;letter-spacing:1.5px}.nav{justify-content:flex-start;width:100%;border:0;color:#cbd5ed;background:transparent;padding:12px 14px;gap:13px;font-size:14px;margin-bottom:5px;line-height:1.36}.nav.active{background:#4055d6;color:white;font-weight:600}.nav:hover{background:#2c3d65;border:0;color:white}.nav.active:hover{background:#4055d6}.push{flex:1;min-height:28px}.sidefoot{margin:10px 5px 0;border-top:1px solid #33405c;padding:17px 5px 2px;color:#a8b6d4;font-size:12px}.sidefoot b{color:#edf1ff;font-weight:500}
+.shell{margin-left:208px}.bar{min-height:67px;display:flex;justify-content:space-between;align-items:center;background:#fff;padding:10px 3.4%;border-bottom:1px solid var(--line);gap:8px;flex-wrap:wrap}.bar select{border:0;font-weight:600;font-size:14px;margin:0;min-height:30px;padding:2px 6px;width:auto;max-width:300px}.bar .ico{color:#62718e}
+.main{padding:26px 3.4% 45px;max-width:1530px;margin:auto}.hero{margin-bottom:21px}.hero .muted{margin-top:5px;font-size:13px}
+.box,.stat{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);min-width:0}.box{padding:20px 22px}.padless{padding:0;overflow:hidden}.pad{padding:18px 22px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:17px}.stat{padding:17px 19px;display:flex;align-items:center;gap:14px}.stat strong{font-size:27px;letter-spacing:-.6px;line-height:1.25;font-weight:650;display:block}.stat span{font-size:12.5px;color:var(--dim);display:block;margin-bottom:4px}.sicon{display:flex;align-items:center;justify-content:center;width:41px;height:41px;background:var(--wash);color:var(--blue);border-radius:12px}.sicon .ico{height:21px;width:21px}.mint{color:#10775d;background:#e3f5ed}.amber{background:#fff2db;color:#935708}.lilac{background:#f0ebff;color:#7651bb}
+.badge{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;background:#eef1f6;color:#58677c;font-size:12px;line-height:1.5;padding:3px 9px;border-radius:6px;font-weight:500}.b1{background:#fff1d7;color:#835000}.b2{background:#edeaff;color:#6244bd}.b3{background:#e4f6ee;color:#13745a}.b4{background:#e9efff;color:#384bbf}.bdot:before,.dot{content:'';display:inline-block;border-radius:100%;width:7px;height:7px;background:currentColor;flex-shrink:0}
+.insights{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(300px,1fr);gap:17px;margin-bottom:17px}.strip{height:8px;background:#eff1f7;border-radius:8px;overflow:hidden}.strip>i{display:block;border-radius:8px;height:100%;background:#5264da}.meter{display:grid;grid-template-columns:87px 1fr 85px;gap:14px;align-items:center;font-size:13px}.meter small{text-align:right;font-size:12px}.meterset{display:grid;gap:10px}.donutwrap{display:flex;align-items:center;justify-content:space-evenly;gap:15px;margin-top:16px}.donut{width:144px;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;flex-shrink:0}.hole{width:112px;height:112px;background:white;display:flex;align-items:center;flex-direction:column;justify-content:center;border-radius:50%}.hole strong{font-size:25px;line-height:1.35}.legend{width:144px;display:grid;gap:12px}.legend .row{font-size:13px;gap:9px}.extra{line-height:1.7;font-size:12px;color:var(--dim)}
+table{width:100%;border-collapse:collapse;font-size:13px;text-align:left;white-space:nowrap}td,th{padding:12px 17px;border-bottom:1px solid #ecedf3}th{background:#f8f9fc;color:#66748d;font-size:12px;font-weight:500;letter-spacing:.25px}tr:last-child td{border-bottom:none}td:first-child,th:first-child{padding-left:22px}tbody tr:hover{background:#fafbff}.scroller{overflow:auto}td.r,th.r{text-align:right}.avatar{width:33px;height:33px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-weight:600;color:var(--blue);background:var(--wash)}.av1{color:#146853;background:#e4f4ee}.av2{color:#9d521a;background:#fff0e2}.av3{color:#7246ac;background:#f0ebfd}.score{font-weight:650;color:var(--blue);font-size:16px}.empty{padding:32px;text-align:center;color:var(--dim)}
+input,select,textarea{background:#fff;min-height:37px;border-radius:8px;border:1px solid #d7ddea;width:100%;padding:8px 10px}input::placeholder,textarea::placeholder{color:#8995a9}textarea{resize:vertical;display:block;min-height:80px}input[type=number]{width:70px;padding:6px;text-align:center;font-weight:600}.search{display:flex;align-items:center;padding:0 10px;border:1px solid #dce1eb;border-radius:8px;gap:7px;color:var(--dim);min-height:37px}.search input{border:none;width:150px;padding:4px 0;min-height:30px;color:var(--fg)}.actions select{width:auto;max-width:100%;padding:7px 10px}.section{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}.subh{display:flex;gap:9px;align-items:center;font-weight:650;font-size:16px}.number{font-weight:600;color:var(--blue);font-size:14px;letter-spacing:.7px}
+.notice{border-radius:10px;padding:12px 15px;color:#3c518e;background:#eff3ff;font-size:13px;line-height:1.8}.advice{background:#fff6e8;color:#7f500d}.confirm{background:#eaf7f0;color:#136646}.gradegrid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(245px,1fr);gap:18px;align-items:start}.sticky{position:sticky;top:14px;max-height:calc(100vh - 30px);overflow:auto}.criterion{display:flex;justify-content:space-between;gap:15px;align-items:center;padding:11px 0;border-bottom:1px solid #eff1f6}.criterion:last-child{border:0;padding-bottom:0}.criterion small{display:block;margin-top:2px}.criterion .row{white-space:nowrap}.points{color:var(--blue);font-size:32px;font-weight:650;letter-spacing:-1px}.big{font-size:18px}details{margin-top:12px}summary{color:#384bb7;font-size:13px;padding:5px 0}.evidence{padding:13px 16px;border-radius:9px;background:#f7f8fc;font-size:13px;margin:7px 0;overflow-wrap:anywhere}.evidence p{white-space:pre-wrap;margin:2px 0 9px}.field{display:block;font-size:13px;font-weight:600;margin:12px 0 0}.field input,.field textarea,.field select{margin-top:5px;font-weight:400;font-size:14px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.field small{font-weight:400}.footgrade{padding-top:10px;border-top:1px solid var(--line)}.sblock{display:grid;gap:8px}.sblock button{width:100%}
+dialog{border:0;border-radius:15px;width:530px;max-width:94vw;max-height:90vh;color:var(--fg);padding:22px 24px;box-shadow:0 25px 100px #0c1c3c30}dialog::backdrop{background:#0e1c3c60}dialog h2{font-size:18px}dialog p{margin:9px 0;font-size:13px}.dialogfoot{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px}#toast{position:fixed;z-index:99;bottom:28px;left:50%;transform:translateX(-50%);max-width:85vw;color:white;background:#152443;border-radius:10px;box-shadow:0 10px 40px #0a16432b;padding:12px 18px;pointer-events:none}#toast:empty{display:none}#print{display:none}sub,sup{line-height:0}.wrap{white-space:pre-wrap;overflow-wrap:anywhere}.step:hover{border-color:#bdc6f0}.break{word-break:break-all}
+@media(max-width:1120px){.side{width:176px;padding-left:10px;padding-right:10px}.brand{gap:7px}.brand strong{font-size:16px}.shell{margin-left:176px}.stat{padding:15px 12px;gap:10px}.stat strong{font-size:23px}.stats{gap:10px}.sicon{width:33px;height:36px}.box{padding:17px}.padless{padding:0}.main{padding:22px 2.6%}.gradegrid{grid-template-columns:minmax(0,1.45fr) minmax(236px,1fr)}}
+@media(max-width:940px){.side{width:auto;position:static;padding:10px 16px;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:3px}.brand{margin-right:12px}.brand svg{height:32px;width:31px}.brand small,.sidefoot,.labelnav,.push{display:none}.nav{width:auto;width:fit-content;padding:9px;margin:0;font-size:13px;gap:5px}.shell{margin:0}.bar{min-height:55px}.insights{grid-template-columns:1.1fr 1fr}.meter{grid-template-columns:78px 1fr 70px;gap:10px}.stat .sicon{display:none}.sticky{position:static;max-height:none}}
+@media(max-width:720px){.insights,.gradegrid,.three,.two{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stat .sicon{display:flex}.brand{width:100%;margin:3px 0 6px}.nav .ico{display:none}.nav{font-size:12px;padding:6px 8px}.box{border-radius:12px;padding:16px}.padless{padding:0}.main{padding:18px 13px}.pad{padding:14px}.bar{padding:9px 14px}.bar select{max-width:200px}h1{font-size:22px}.actions{gap:6px}.criterion{font-size:13px}input[type=number]{width:55px}.side{padding:10px}.hero{gap:12px}.meter{grid-template-columns:74px 1fr 73px}.criterion .row{gap:5px}button{padding:7px 10px;font-size:13px}.row{gap:7px}}
+.lanes{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin-bottom:18px}.lane{position:relative;justify-content:space-between;min-width:0;align-items:center;white-space:normal;text-align:left;background:white;padding:17px 21px;border-radius:14px;gap:10px;overflow:hidden;color:var(--fg);box-shadow:var(--shadow)}.lane small{display:block;margin-top:7px;line-height:1.6;font-size:13px}.lane b{font-size:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}.lane em{font-size:14px;background:color-mix(in srgb,var(--c) 9%,white);padding:3px 9px;border-radius:6px;font-style:normal;color:var(--c)}.lane svg{width:90px;max-height:68px;color:var(--c);flex:none}.lane.on,.lane:hover{background:color-mix(in srgb,var(--c) 4%,white);border-color:var(--c)}.lane.on:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--c)}.ins{font-size:13px;margin:15px 0;background:#f6f8fc;border:1px solid #e4e9f4;border-radius:11px;padding:14px;overflow-wrap:anywhere;min-width:0}.ins table{background:white;margin:9px 0}.ins td,.ins th{padding:8px 10px}.trend{display:block;width:100%;max-width:620px;margin:10px auto}.round{padding:14px 0 4px;border-top:1px solid var(--line);margin-top:15px}.round textarea{min-height:55px}.round input,.energy input{width:100%;min-width:0;text-align:left;padding:8px 10px}.round .two>*{min-width:0}.nav .ico{flex:none}.navcode{font-size:11px;color:#c4cfee;font-weight:600;letter-spacing:.8px;padding:12px 12px 5px}.stack,.box,.field,.two>*,.three>*,.sticky{min-width:0}.rubrow{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:5px 0}.rnum{color:#3153b9}.dk{color:#97551e}.rubrow.mainrow{border-top:1px solid #e6eaf2;margin-top:5px;padding:11px 0 5px;font-size:15px}.tog{gap:6px;flex-wrap:wrap;display:flex;margin:0 0 14px}.tog button{padding:6px 11px;font-size:13px;white-space:normal}.ins small{display:block}.subh{flex-wrap:wrap}.scroller{max-width:100%}.stack .box{overflow-wrap:anywhere}.ins h2{margin:0}.badge{white-space:nowrap}
+@media(max-width:1170px){.lane svg{width:60px}.lane{padding:15px}.lane small{font-size:12px}}@media(max-width:940px){.navcode{display:none}.lane svg{display:none}}@media(max-width:690px){.lanes{grid-template-columns:1fr 1fr;gap:8px}.lane b{font-size:15px;gap:4px}.lane{padding:12px}.lane small{font-size:11px}.lane em{padding:1px 4px;font-size:12px}.two{grid-template-columns:1fr}.nav{padding:6px 7px}.meter{grid-template-columns:80px 1fr 76px}.ins{padding:9px}.box .criterion{gap:8px}.sticky{max-height:initial}.ins .scroller{max-width:100%}}
+.lane{height:auto;display:flex}.lane small{white-space:normal}.navcode{flex-shrink:0}.sticky .sblock button{white-space:normal}.ins td,.ins th{white-space:nowrap}.ins p,.evidence p{white-space:pre-wrap;overflow-wrap:anywhere}.ins summary{white-space:normal}.rubrow b{flex:none}.ins .scroller{min-width:0}.stack{grid-template-columns:minmax(0,1fr)}.box details{min-width:0}.criterion>div:first-child{min-width:0}.criterion .row{flex-wrap:nowrap} @media(max-width:850px){.gradegrid{grid-template-columns:minmax(0,1fr)}.gridfilters{min-width:0}}@media(max-width:600px){.three{grid-template-columns:1fr}.lane{min-height:105px}.badge{white-space:normal}.criterion{display:flex;justify-content:space-between}.criterion .row{flex-shrink:0}.bar{gap:5px}.main .box{padding:14px}.lane b{flex-direction:column;align-items:start}.ins{font-size:12px}}
+.workflow,.reviewnote{background:#fff;border:1px solid #dae0ec;border-radius:14px;padding:16px 20px}
+.workflow{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.workflow .row{gap:14px}.workflow b{font-size:16px}.workflow b span{color:#b8c0d3}.workflow small,.reviewsteps small{display:block;margin-top:3px}
+.stamp{width:38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--wash);color:var(--blue);flex:none}
+.reviewnote{border-left:4px solid #3a54c4}.reviewnote b{font-size:16px}.reviewnote p{font-size:13px;color:#56627b;margin:6px 0}
+.reviewnote ul{padding:10px 10px 10px 28px;border-radius:8px;background:#fff7e9;color:#8a5114;font-size:13px;line-height:1.85}
+.reviewnote button{margin-top:5px;font-size:13px}
+.reviewsteps{margin:14px 0 6px;padding:14px 0 0;border-top:1px solid var(--line)}
+.reviewsteps .two{gap:7px;margin:9px 0}.revbtn{padding:8px 5px;white-space:normal;font-size:13px}
+.revbtn.active{background:#eef2ff;border-color:#9cabec;color:#324ab4}
+.revbtn.accepted{background:#eaf7f0;color:#137456;border-color:#c2e6cd}
+.calcitem{padding:0 0 13px;border-bottom:1px solid var(--line)}
+.calcitem details{flex:auto;margin:0;min-width:0}.calcitem details[open]{width:100%}
+.calcitem summary{font-size:12px;padding:3px 0;background:transparent;color:#354ea9}
+.calcitem summary b{font-size:14px}.checks{padding:10px 14px;background:#f6f8fc;border-radius:10px;margin-top:7px}
+.checks .rubrow span{overflow-wrap:anywhere}.checks small{display:block;margin:6px 0}
+.green{color:var(--green)}.ambertext{color:#97551e}
+.changed{font-size:12px;color:#854e0e}.calcitem button{font-size:12px}
+.criterion.item{border-bottom:0;padding-bottom:5px;padding-top:16px}.item .row{align-self:flex-start}.item input{font-size:16px}
+.righthint{padding:12px 14px;border-radius:10px;background:#f1f4ff;color:#2e429d}
+.righthint b{font-size:18px}.reviewnum{padding:0 5px}.reviewnum small{display:block}
+#markmemo,#comment{min-height:52px}#markmemo{font-size:13px}
+.sticky .space{margin:11px 0}.sticky .gap{margin-top:11px}.sticky .field{margin-top:10px}
+.sticky .box{padding:18px 20px}.sticky .rubrow{padding:3px 0}
+.sticky .extra{font-size:12px}.sticky .rubrow.mainrow{padding-top:9px}
+#partguide{line-height:1.6}.reviewheading{font-weight:650;font-size:13px;color:#384bad}
+@media(max-width:720px){.workflow{padding:13px}.workflow b{font-size:14px}.workflow .stamp{display:none}.workflow .actions{width:100%;justify-content:space-between}.workflow small{font-size:12px}.reviewnote{padding:12px 14px}.reviewsteps .two{grid-template-columns:1fr 1fr}.reviewnote b{font-size:14px}.subh{font-size:15px}.reviewnote .between{gap:5px}.calcitem .between{gap:2px}.bar select{max-width:170px}.actions select{max-width:240px}}
+
+@media print{@page{size:A4;margin:15mm}body{background:white}#app,dialog,#toast{display:none!important}#print{display:block!important}#print table{white-space:normal;font-size:11px}td,th,td:first-child,th:first-child{padding:6px}tr{break-inside:avoid}#print h2{margin:18px 0 8px}#print p{margin:7px 0}}
+body{font-size:1rem}button,.btn,.nav,td,th,.field label,.criterion,.workflow small,.bar select,.muted,.hero .muted{font-size:.875rem}
+small,.small,.badge,.sidefoot,.navcode,.sblock small,.lane small,.ins small,.field small,.box small{font-size:.8125rem}
+.bar{gap:12px;min-height:61px}
+.bar .row{min-width:0;flex-wrap:wrap}
+.reviewnote p,.reviewnote li,.checks,.rubrow,.calcitem,.ins p,.ins li,.evidence p,.sblock p{font-size:.875rem}
+.labband{display:flex;align-items:center;justify-content:space-between;gap:8px 15px;flex-wrap:wrap;padding:12px 3.4%;border-bottom:1px solid #dfe5f4;color:#334260;background:#edf1fc;line-height:1.55;font-size:.875rem}
+.labband b{color:#263c96;display:inline-block;margin-right:10px}
+.labband nav{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center}
+.labband button,.labband a{padding:2px 0;margin:0;font-weight:600;color:#2b41b7;border:0;border-radius:0;background:none;text-decoration:none;font-size:.875rem;min-height:28px}
+.labband a:hover,.labband button:hover{text-decoration:underline;text-underline-offset:4px}
+.nav,.brand,.brand strong{white-space:nowrap}
+.bar select{max-width:min(55vw,340px)}
+@media(max-width:1120px){.labband{padding:9px 2.6%}.side .nav{gap:6px;padding:10px 8px}.side .nav .ico{width:16px}}
+@media(max-width:940px){.side .nav{padding:8px 6px}.labband{padding:8px 15px}.bar{gap:4px}.side{gap:3px 5px}.side .nav .ico{display:none}}
+@media(max-width:720px){.side{padding:12px 11px}.side .nav{padding:5px 7px;min-height:32px;font-size:.8125rem}.labband{gap:2px;padding:9px 14px}.labband nav{gap:18px}.labband,.bar .small{font-size:.8125rem}.bar{padding:8px 14px}.bar .row{gap:6px}.navcode{display:none}.badge{font-size:.75rem}.lane small{font-size:.75rem}.lane b{white-space:normal}.bar select{max-width:52vw}.hero .actions,.workflow .actions{row-gap:9px}.field>input,.field textarea{font-size:1rem}.main{overflow-wrap:anywhere}.brand small{display:none}.side{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.side .brand{grid-column:1/-1}.side .nav{font-size:.8125rem;justify-content:center;width:100%;white-space:normal;padding:5px 2px}.lane small{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}}
+</style>
+<body><div id="app"></div><dialog id="dlg"></dialog><div id="toast" role="status" aria-live="polite"></div><div id="print"></div><script>
+'use strict';
+const $=id=>document.getElementById(id),el=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),tex=v=>String(v??'').trim(),date=()=>new Date().toLocaleString('zh-CN',{hour12:false}),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8),num=x=>Number(x.toFixed(2)),tidy=x=>String(x).replace(/[\\/:*?"<>|]/g,'_').slice(0,70);
+const icons={home:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',edit:'M12 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7 M16 4l4 4M9 15l4-1L22 5l-4-4-9 9z',roster:'M3 5h18v15H3zM3 10h18M9 10v10m6-10v10M3 15h18',rule:'M5 3h14v18H5z M9 8h6M9 12h6m-6 4h4',help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M9 9a3 3 0 1 1 5 2.2L12 13v1M12 17h.01',up:'M12 15V3m-5 5 5-5 5 5 M4 15v5h16v-5',down:'M12 3v12m-5-5 5 5 5-5 M4 15v5h16v-5',plus:'M12 5v14M5 12h14',user:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m11-14a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M17 4a4 4 0 0 1 0 7m1 4q4 1 4 6',ok:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M7.5 12l3 3 6-6',time:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',graph:'M3 3v18h18 M7 16v-4m5 4V6m5 10V9',search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6',next:'M5 12h14m-6-6 6 6-6 6',back:'M19 12H5m6 6-6-6 6-6',x:'M6 6l12 12M6 18 18 6',cap:'M2 8l10-5 10 5-10 5zM6 10v6q6 5 12 0v-6M22 8v8',box:'M3 7h18v13H3zM2 3h20v4H2zM10 11h4',book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14'};
+const ic=k=>k?`<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="${icons[k]}"/></svg>`:'',btn=(txt,call,k='',cl='')=>`<button type="button" class="${cl}" onclick="${esc(call)}">${ic(k)}${esc(txt)}</button>`;
+const brand=`<div class="brand"><svg viewBox="0 0 46 46" fill="none"><path d="M22 4 39 14V33L22 43 5 33V14Z" stroke="#e4ebff" stroke-width="2.2"/><path d="M5 33 22 23V4M22 23 39 33" stroke="#9faeff" stroke-width="2"/><circle cx="22" cy="23" r="5" fill="#fff"/><circle cx="22" cy="4" r="3.8" fill="#97dcd9"/><circle cx="39" cy="33" r="3.8" fill="#97dcd9"/><circle cx="5" cy="33" r="3.8" fill="#97dcd9"/></svg><div><strong>催化实验室</strong><small>CATALYSIS LAB</small></div></div>`;
+let tt;function toast(msg){$('toast').textContent=msg;clearTimeout(tt);tt=setTimeout(()=>$('toast').textContent='',3600)}
+function modal(title,html,foot=''){let d=$('dlg');d.innerHTML=`<div class="between above"><h2>${esc(title)}</h2><button aria-label="关闭" class="link" onclick="closeD()">${ic('x')}</button></div>${html}<div class="dialogfoot">${foot||btn('知道了','closeD()','','primary')}</div>`;if(!d.open)d.showModal()}
+function closeD(){$('dlg').close()}
+function download(name,data,mime='application/json'){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:mime}));a.download=tidy(name);document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+function picker(accept,multi,cb){let f=document.createElement('input');f.type='file';f.accept=accept;f.multiple=multi;f.onchange=async()=>{try{if(f.files.length)await cb([...f.files])}catch(e){modal('未完成导入','<p class="warn">'+esc(e.message)+'</p>')}};f.click()}
+async function readFile(f){if(f.size>12000000)throw Error('请使用 12 MB 以内的文件。');let s=await f.text();return s.replace(/^\uFEFF/,'')}
+function parse(s){try{return JSON.parse(s)}catch{throw Error('文件格式不正确，请使用本平台导出的 JSON 文件。')}}
+let saveOK=true;
+function saveLocal(key,v){try{sessionStorage.setItem(key,JSON.stringify(v));saveOK=true}catch{saveOK=false}if($('saved'))$('saved').innerHTML=saveStatus()}
+function getLocal(k){try{return JSON.parse(sessionStorage.getItem(k))}catch{saveOK=false;return null}}
+function saveStatus(){return saveOK?'<span style="color:#137456">'+ic('ok')+' 已暂存至当前标签页</span>':'<span class="warn">未保存，请立即导出备份</span>'}
+function printIt(html){$('print').innerHTML=html;window.print()}
+const rubric=[
+['数据准备',true,'模型预测 · 01',[['来源与样品',3,'凭原文页码、图表与样品名能复现读数。'],['计量与清洗',4,'写明分母、单位、换算和缺失值处理，保留原值。'],['交叉复核',3,'标明复核者、数据分布和有争议的记录，说明如何处理。']]],
+['优化过程',false,'模型预测 · 02',[['起点与对照',8,'记录基线参数、评价指标、固定的数据版本与验证方法。'],['逐轮改动与证据',12,'每次留下改动、理由和可复核的开发集成绩。保留失败尝试，能指出退步原因。'],['取舍与复现',10,'比较各轮表现，解释为何保留或回退。注明随机种子、配置和运行记录。']]],
+['分组验证',true,'模型预测 · 03',[['论文分组',4,'训练和最终留出的论文无交集。开发阶段仅在训练论文内划分。'],['输入与防泄漏',3,'排除编号、其他性能目标、由目标反推的变量及预测时不可知的信息。'],['事前提交',3,'揭晓实测前，收齐基线和锁定模型在同一批记录上的预测与参数。']]],
+['最终结果',false,'模型预测 · 04',[['留出集预测表现',12,'按课前确定的目标及同一基线评价。兼看逐条和逐篇 MAE、R² 与大误差，勿按最优单次开发成绩给分。'],['计算与核对',10,'在相同记录上逐条核对实测、基线和最终预测。说明偏差方向、单位及 R² 适用条件。'],['偏差分析',8,'找出误差集中的论文，结合材料和反应条件提出有依据的解释及下一步验证。']]],
+['DFT 计算',false,'密度泛函理论 · 01',[['研究问题与结构',6,'指出待解释的实验现象，明确表面、位点、吸附物及可比的对照结构。'],['能量与计算复核',8,'注明数据来源、参数、收敛情况、能量参照和单位。根据输入与输出独立复算。'],['化学解释与局限',6,'结合对照解释差异，说明计算能支持什么判断，以及仍需补做的实验。']]]];
+const fields=[
+[['source','来源与页码','写下 DOI、页码、图号或表号。'],['sample','样品与反应条件','记录催化剂、温度、压力、进料和原始读数。'],['basis','目标定义与单位','如甲醇产率按何种质量计量，或转化率统计 NO 还是 NOₓ。'],['convert','单位换算','列出换算式及依据。'],['blank','缺失与异常','哪些是实测零值，哪些没有报告？'],['peer','复核记录','独立核对读数，说明分歧与处理。'],['scatter','分布检查（可选）','无表头，按论文编号、横坐标数值、纵坐标数值粘贴三列。'],['axes','数据分布与来源','说明坐标、单位、样品分布和可能的偏差。']],
+[['dev','开发数据与评价办法','注明版本、目标、单位、训练论文内如何分组及预处理，所有轮次使用相同的开发验证集。'],['rounds','逐轮实验记录',''],['reason','最终选择和理由','选择哪一轮？为何保留或舍弃某个改动？还存在哪些问题？'],['repro','复现依据','记录随机种子、程序版本、参数文件及输出位置。']],
+[['metric','预测目标及单位','例如 CO 选择性（%）、NOₓ 转化率（%）。每份作业只选一个目标。'],['train','训练论文编号','用空格或逗号分隔。开发与调参只使用这些论文。'],['test','最终留出论文编号','填写从未参与模型筛选和调参的论文。'],['feature','输入字段与排除依据','哪些特征在预测前已知？如何隔离同源记录？'],['lock','基线和锁定模型','写明两套模型的参数及版本。组内共同确认后，留出论文不再参与调参。'],['basepred','留出论文 · 基线预测','每行三列，例如 P4,A,62。按论文编号、记录编号、预测值填写，不含表头。'],['pred','留出论文 · 最终预测','同样的编号和单位，每行填写论文编号、记录编号、预测值。']],
+[['actual','公布后的实测值','和预测单使用同一目标和单位。每行填写论文编号、记录编号、实测值。'],['signed','有符号偏差','选一条记录，按预测值减实测值复算并说明高估或低估。'],['mae','MAE 与 R² 复算','分别报告基线和最终模型的逐条 MAE、逐篇平均 MAE、R²。实测无变化时 R² 不适用。'],['explain','结果与原因','哪些材料预测偏差大？回查原始文献支持你的解释。']],
+[['problem','从实验提出问题','例如 CO 选择性差异是否与两种位点吸附 CO 的强弱有关？写出两种可能的解释。'],['geometry','体系与对照','标明材料、晶面或团簇、位点、吸附物、覆盖度及对照结构。'],['method','计算方式与来源','自主计算或复核教师数据。注明软件、文件、结构及能量所在行。'],['settings','计算参数和收敛','写明泛函、截断能或基组、k 点、自旋、收敛标准及核验结果。'],['energy','能量复算',''],['derivation','复算过程与证据','给出参照态、能量、单位、公式和输出文件位置。可记录第二个构型作对照。'],['interpret','与预测结果的联系','比较不同位点或路径，并指出还需哪些证据才能解释实验差异。']]];
+const metricFields=[['bma','基线逐条 MAE'],['bmc','基线逐篇 MAE'],['brs','基线 R²'],['fma','最终逐条 MAE'],['fmc','最终逐篇 MAE'],['frs','最终 R²']];
+fields[3].push(...metricFields);fields[4].push(['checkE','自算能量差（eV）']);
+
+const allFields=fields.flat(),maxPts=i=>rubric[i][3].reduce((a,b)=>a+b[1],0),tag=i=>'<span class="badge '+(rubric[i][1]?'b4':'b2')+'">'+(rubric[i][1]?'小组':'个人')+'</span>',meta='Cu–Zn 二氧化碳加氢　·　NH₃-SCR 烟气脱硝';
+const paint=['#3153b9','#985417'];
+const art=['<path d="M8 57H104M8 37H104M8 17H104" stroke-dasharray="2 5" opacity=".25"/><path d="M9 13L30 34L50 23L71 45L99 55" stroke-width="2.7"/>'+[[9,13],[30,34],[50,23],[71,45],[99,55]].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="4" fill="white"/>').join(''),'<path d="M28 26L54 12L81 26V52L54 66L28 52Z M54 12V39L81 52M54 39L28 52M28 26L54 39L81 26 M54 39V66"/>'+[[28,26],[54,12],[81,26],[81,52],[54,66],[28,52],[54,39]].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="4.6" fill="white"/>').join('')];
+function lanes(which,cmd,extra=['数据准备 10　优化 30　验证 10　结果 30','结构 6　能量 8　解释 6']){
+return '<div class="lanes">'+['模型预测','DFT 计算'].map((s,j)=>'<button class="lane '+(j==which?'on':'')+'" style="--c:'+paint[j]+'" onclick="'+esc(cmd[j])+'" aria-pressed="'+(j==which)+'"><span><b>'+s+'<em>'+(j?20:80)+' 分</em></b><small>'+esc(extra[j])+'</small></span><svg aria-hidden="true" viewBox="0 0 110 78" fill="none" stroke="currentColor" stroke-width="2">'+art[j]+'</svg></button>').join('')+'</div>'}
+const fmt=n=>typeof n=='number'&&Number.isFinite(n)?String(+n.toFixed(4)):'—', validN=s=>tex(s)!==''&&/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(tex(s))&&Number.isFinite(+s)&&Math.abs(+s)<1e12;
+function parseRounds(z){try{let a=JSON.parse(z);return Array.isArray(a)&&a.length<=80&&a.every(x=>x&&['model','why','mae','r2','note'].every(k=>typeof x[k]==='string'))?a:[]}catch{return []}}
+const rowOK=r=>tex(r.model)&&validN(r.mae)&&+r.mae>=0&&(!tex(r.r2)||validN(r.r2)&&+r.r2<=1);
+function trace(v){
+ let a=parseRounds(v);if(!a.length)return '<div class="notice">请从初始模型开始记录。每次修改后保留结果，包括没有改善的尝试。</div>';
+ let ok=a.map((r,i)=>({...r,i})).filter(rowOK),first=a[0],tail=a.at(-1),best=ok.slice().sort((u,w)=>u.mae-w.mae)[0];
+ let lo=Math.min(...ok.map(r=>+r.mae)),hi=Math.max(...ok.map(r=>+r.mae)),xx=i=>43+i*408/Math.max(1,a.length-1),yy=m=>lo===hi?49:17+62*(hi-m)/(hi-lo);
+ let plotline=ok.length>1?'<svg class="trend" viewBox="0 0 490 108" aria-label="各轮开发集 MAE，越低越好">'+[17,48,79].map(y=>'<path d="M40 '+y+'H469" stroke="#dfe5ef" stroke-dasharray="4 4"/>').join('')+ok.map((r,j)=>{let x=xx(r.i),y=yy(+r.mae),p=ok[j-1];return (p&&p.i===r.i-1?'<path fill="none" stroke="#4563c6" stroke-width="2.2" d="M'+xx(p.i)+' '+yy(+p.mae)+'L'+x+' '+y+'"/>':'')+'<circle cx="'+x+'" cy="'+y+'" r="3.8" fill="'+(best.i===r.i?'#008463':'#4563c6')+'"><title>第 '+r.i+' 轮 · '+fmt(+r.mae)+'</title></circle>'+((ok.length<7||j===0||j===ok.length-1)?'<g font-size="11" fill="#364869" text-anchor="middle"><text x="'+x+'" y="'+(y-7)+'">'+fmt(+r.mae)+'</text><text x="'+x+'" y="101">'+(r.i?'第 '+r.i+' 轮':'基线')+'</text></g>':'')}).join('')+'</svg>':'';
+ return '<div class="ins"><div class="between"><b>开发集 MAE · 越低越好</b><small>'+ok.length+' / '+a.length+' 次记录有效</small></div>'+plotline+(best?'<div>最低 '+fmt(+best.mae)+'（'+(best.i?'第 '+best.i+' 轮':'基线')+'）'+(a.length>1&&rowOK(first)&&rowOK(tail)?'　末轮较基线'+direction(+first.mae-+tail.mae):'')+'</div>':'')+'<small>同一开发集、相同目标和单位才可比较。这里的最低值不计作最终成绩。</small></div>'
+}
+const direction=d=>Math.abs(d)<1e-10?'持平':(d>0?'下降 ':'上升 ')+fmt(Math.abs(d));
+function eobj(v){try{const r=JSON.parse(v);if([0,1,2].includes(r.kind)&&[r.a,r.b,r.c].every(k=>typeof k==='string'))return r}catch{}return {kind:0,a:'',b:'',c:''}}
+const recipes=[['吸附能','吸附体系','清洁表面','孤立吸附物','E吸附 = E体系 − E表面 − E吸附物'],['反应能','终态','初态','','ΔE = E终态 − E初态'],['正向能垒','过渡态','初态','','Eₐ = E过渡态 − E初态']];
+function echeck(v){
+ let r=eobj(v),a=recipes[r.kind],ls=[r.a,r.b,...(r.kind?[]:[r.c])];
+ let good=ls.every(validN);
+ return '<div class="ins"><b>'+a[4]+'</b><div>'+(good?ls.map(x=>'('+esc(x)+')').join(' − ')+' = <b>'+fmt(+r.a-r.b-(r.kind?0:+r.c))+' eV</b>':'请按同一计算方法与能量参照填写各项，单位为 eV。')+'</div><small>'+(r.kind===0?'按一个吸附物计算，负值表示相对所选参照态放能。':r.kind===1?'负值表示终态电子能低于初态。':'请确认过渡态与反应路径相符。')+' 仅复算能量差，结构和收敛性须另核。</small></div>'
+}
+
+
+
+
+
+
+
+
+
+
+
+
+function grid3(s){let a=tex(s).split(/\r?\n/).filter(x=>x.trim()).map(x=>x.trim().split(/[,，\t ]+/));if(!tex(s)||a.length>800||a.some(x=>x.length!==3||!x.every(Boolean)||!Number.isFinite(+x[2])))return null;return a}
+function plot(s){
+ if(!tex(s))return '';const a=grid3(s);
+ if(!a||a.some(x=>!isFinite(+x[1])))return '<small class="warn">散点图需要三列数据，坐标请填有限数字，最多 800 行。</small>';
+ const ar=i=>a.map(x=>+x[i]),x1=Math.min(...ar(1)),x2=Math.max(...ar(1)),y1=Math.min(...ar(2)),y2=Math.max(...ar(2)),papers=[...new Set(a.map(x=>x[0]))],color=p=>'hsl('+((papers.indexOf(p)*137+231)%360)+',60%,42%)';
+ const pos=(x,m,n)=>m==n?.5:(x-m)/(n-m);
+ return `<div style="max-width:500px"><svg viewBox="0 0 390 208" style="width:100%" role="img" aria-label="按论文区分的散点图"><rect x="56" y="15" width="306" height="155" fill="white" stroke="#111" stroke-width="1.3"/>${[0,.5,1].map(t=>`<g font-size="10" fill="#24344a"><text x="47" y="${166-t*138}" text-anchor="end">${y1===y2&&t!==.5?'':num(y1+t*(y2-y1))}</text><text x="${65+t*288}" y="187" text-anchor="middle">${x1===x2&&t!==.5?'':num(x1+t*(x2-x1))}</text></g>`).join('')}${a.map(([p,x,y])=>`<circle r="3.8" cx="${65+288*pos(+x,x1,x2)}" cy="${162-138*pos(+y,y1,y2)}" fill="${color(p)}" opacity=".8"><title>${esc(p+' · '+x+' / '+y)}</title></circle>`).join('')}</svg><div class="actions small">${papers.map(p=>`<span style="color:${color(p)}">● ${esc(p)}</span>`).join('')}</div></div>`}
+function grouping(f){let tok=k=>new Set(tex(f[k]).toLowerCase().split(/[，、,;；\s]+/).filter(Boolean)),a=tok('train'),b=tok('test'),d=[...a].filter(x=>b.has(x));let z=grid3(f.pred),x=z?[...new Set(z.map(y=>y[0].toLowerCase()).filter(k=>!b.has(k)))]:[];return !a.size||!b.size?'论文清单待补。':(d.length?'训练和留出清单重叠：'+d.join('、')+'。':'训练 '+a.size+' 篇，留出 '+b.size+' 篇，所填编号无交集。请核对同源论文。')+(x.length?'预测单出现未列为留出的论文：'+x.join('、')+'。':'')}
+
+
+
+
+
+
+
+
+
+
+function rows3(v){
+ let a=grid3(v);if(!a||a.some(x=>!validN(x[2])))return null;
+ let m=new Map(a.map(([p,i,x])=>[JSON.stringify([p.toLowerCase(),i]),+x]));return m.size===a.length?m:null
+}
+function gate(v){
+ let a=rows3(v.pred),b=rows3(v.basepred),set=s=>new Set(tex(s).toLowerCase().split(/[，、,;；\s]+/).filter(Boolean)),tr=set(v.train),te=set(v.test);
+ if(!tex(v.metric)||!tex(v.lock)||!tex(v.feature))return '请填写目标、输入和锁定参数。';
+ if(!tr.size||!te.size||[...tr].some(p=>te.has(p)))return '请列出互不重叠的训练与留出论文。';
+ if(!a||!b)return '基线和最终预测都需填写三列，数值有效且记录编号不能在同一篇内重复。';
+ if(a.size!==b.size||[...a.keys()].some(k=>!b.has(k)))return '基线与最终预测必须覆盖相同的记录。';
+ let ps=new Set([...a.keys()].map(k=>JSON.parse(k)[0]));
+ if(ps.size!==te.size||[...ps].some(k=>!te.has(k)))return '预测中的论文须与留出清单完全一致。';
+ return ''
+}
+function metrics(v){
+ if(gate(v))return null;
+ let t=rows3(v.actual),b=rows3(v.basepred),a=rows3(v.pred);
+ if(!t||t.size!==a.size||[...t.keys()].some(k=>!a.has(k)))return null;
+ let mean=arr=>arr.reduce((p,q)=>p+q,0)/arr.length,y=[...t.values()],mid=mean(y),sst=y.reduce((s,k)=>s+(k-mid)**2,0);
+ function score(z){
+  let d={},sq=0,err=0,points=[];d=Object.create(null);
+  for(let [k,x]of t){let [p,id]=JSON.parse(k),e=z.get(k)-x;err+=Math.abs(e);sq+=e*e;(d[p]??=[]).push(Math.abs(e));points.push([p,id,e])}
+  return {mae:err/t.size,macro:mean(Object.values(d).map(mean)),r2:(Math.min(...y)===Math.max(...y)||!sst)?null:1-sq/sst,worst:Object.entries(d).map(([p,m])=>[p,mean(m)]).sort((u,v)=>v[1]-u[1])[0],docs:Object.keys(d).length,points}
+ }
+ return {base:score(b),fin:score(a),n:t.size}
+}
+function card(v){
+ let m=metrics(v);if(!m)return '<div class="notice advice">'+esc(gate(v)||'请核对实测表。三份记录必须逐一匹配，不能漏行或重复。')+'</div>';
+ let a=m.base,b=m.fin;
+ return '<div class="ins"><div class="between"><b>留出论文 · '+esc(v.metric)+'</b><small>'+m.n+' 条 · '+b.docs+' 篇</small></div><div class="scroller"><table><thead><tr><th>预测</th><th>逐条 MAE</th><th>逐篇 MAE</th><th>R²</th></tr></thead><tbody>'+[a,b].map((s,i)=>'<tr><td>'+(i?'锁定模型':'基线')+'</td><td>'+fmt(s.mae)+'</td><td>'+fmt(s.macro)+'</td><td>'+fmt(s.r2)+'</td></tr>').join('')+'</tbody></table></div>逐条 MAE '+direction(a.mae-b.mae)+'　'+(a.r2==null?'实测值无变化，R² 不适用':'R² '+direction(a.r2-b.r2))+'<br><small>最终模型误差最大的论文为 '+esc(b.worst[0])+'，MAE 为 '+fmt(b.worst[1])+'。百分比目标的 MAE 按百分点计。</small><details><summary>核对每条偏差（预测 − 实测）</summary><div class="scroller"><table><tr><th>论文</th><th>记录</th><th>基线偏差</th><th>最终偏差</th></tr>'+b.points.map(([p,j,v],i)=>'<tr><td>'+esc(p)+'</td><td>'+esc(j)+'</td><td>'+fmt(a.points[i][2])+'</td><td>'+fmt(v)+'</td></tr>').join('')+'</table></div></details></div>'
+}
+function sheet(z){return trace(z)+parseRounds(z).map((r,i)=>'<div class="section"><b>'+(i?'第 '+i+' 轮':'基线')+' · '+esc(r.model)+'</b><p>MAE '+esc(r.mae)+'　R² '+esc(r.r2||'—')+'</p><p>'+esc(r.why)+'<br>'+esc(r.note)+'</p></div>').join('')}
+function selectedPre(a,p){return p?{...p.answers,actual:a.actual}:a}
+const limits='模型预测 80 分　·　DFT 计算 20 分　·　两项相加，满分 100 分';
+function guideNote(){return '<div class="notice above">'+limits+'。优化过程和最终结果各占 30 分。可复现且能解释原因的失败尝试也有分，单纯增加运行次数不加分。教师端按 15 项标准生成初评，须经人工复核后才能入册。模型的最终表现用教师指定的基线、验证论文和同一单位核对。</div>'}
+function rubricView(){return guideNote()+'<div class="stack">'+rubric.map(([name,team,h,items],i)=>`<section class="box"><div class="between"><div class="subh"><span class="number">0${i+1}</span>${name} ${tag(i)}</div><strong>${maxPts(i)} 分</strong></div><small>${h}</small>${items.map(([t,m,l])=>`<div class="criterion"><div>${t}<small>${l}</small></div><b>${m} 分</b></div>`).join('')}</section>`).join('')+'</div>'}
+const K='catalyst_assessment_public_teacher_v3',titles=['班级总览','作业批阅','成绩册','评分细则'],statusNames=['未提交','待复核','复核中','已确认'],seed=()=>Array(15).fill(null),record=(sid,name,group)=>({sid,name,group,points:seed(),answers:{},submitted:'',feedback:'',finished:''}),makeCourse=(title,demo=false)=>({title,demo,id:uid(),students:[],pre:[],created:date()});
+function demoClass(){
+ let c=makeCourse('数智化实验 · 演示班',true);
+ let people='林知夏 陈子谦 许一诺 周远航 顾安然 何予川 苏晴 李向晨 赵文轩 沈若宁 罗嘉禾 方亦可'.split(' ');
+
+ people.forEach((name,i)=>{
+ let group='0'+(Math.floor(i/2)+1),r=record('D'+String(i+1).padStart(3,'0'),name,group);
+ if(i<10){
+ r.submitted='示例作业';r.answers={source:'课堂虚构资料 A，第 4 页，表 2。',sample:'样品 CuZn-A，250 ℃，5.0 MPa。测得甲醇碳选择性 48%。',peer:'两人分别核对表头、样品和数值，复核结果一致。',basis:'甲醇碳选择性，分母为转化的二氧化碳所含碳的物质的量。',convert:'原表 0.48 为无量纲分数，乘 100 后为 48%。',blank:'未报告的值标记为缺失，实测零值单列。',scatter:'P1,220,61\nP1,230,55\nP1,250,48\nP2,220,68\nP2,235,63\nP2,250,54',axes:'横轴温度（℃），纵轴甲醇选择性（%）。两篇内均随温度上升而降低。',train:'P1, P2, P3',test:'P4, P5',feature:'用温度、压力和材料组成，不用转化率实测值或编号。',pred:'P4,A,60\nP4,B,73\nP5,C,52',metric:'甲醇选择性（%）',actual:'P4,A,57\nP4,B,75\nP5,C,45',signed:'依次高估 3、低估 2、高估 7 个百分点。',mae:'基线逐条 MAE 为 9.67，最终为 4。按论文先算 2.5 和 7，平均为 4.75 个百分点。',explain:'P5 的载体不同，可补测中间温度点，观察偏差是否持续。',dev:'教学数据 A 版。用 P1 至 P3 轮流留一篇评估，缺失值只用其余训练论文填补，比较甲醇选择性 MAE（百分点）。',rounds:JSON.stringify([{model:'随机森林，100 棵树，最大深度 3',why:'以统一条件为对照，固定输入与分组。',mae:'8.6',r2:'0.31',note:'P3 偏差大，考虑调整深度。'},{model:'最大深度 10，其余不变',why:'检验增加深度能否学到温压的交互影响。',mae:'9.3',r2:'0.18',note:'P3 偏差反而更大，退回较浅的树。'},{model:'最大深度 4，仍用 100 棵树',why:'尝试限制树深，减少过拟合。',mae:'7.2',r2:'0.42',note:'P1、P3 误差均有下降，保留本轮。'}]),reason:'选择第 2 轮，开发误差较低。',repro:'演示记录，种子 42，课堂脚本 A。',lock:'随机森林 100 棵树，基线深度 3，最终深度 4，随机种子 42。',basepred:'P4,A,66\nP4,B,69\nP5,C,59',problem:'不同位点对 CO 的吸附强弱能否解释选择性差异？',geometry:'同一 Cu(111) 表面，比较顶位和桥位。每个超胞放一个 CO。',method:'教师提供的虚构能量数据，仅用于课堂复算。',settings:'比较相同泛函、截断能和 k 点下的总能。需检查收敛记录。',energy:JSON.stringify({kind:0,a:'-110',b:'-80',c:'-29'}),derivation:'顶位 −110 − (−80) − (−29) = −1 eV。相同参考下桥位吸附总能为 −109.8 eV，吸附能为 −0.8 eV。',interpret:'示例中顶位吸附能更负。还需核对覆盖度及反应能垒，才能讨论与选择性的关系。'};
+
+ if(i<7)r.steps=[1,2].map(n=>({time:'演示记录 '+n,answers:validateStep({...r.answers,rounds:JSON.stringify(parseRounds(r.answers.rounds).slice(0,n)),reason:'',repro:''})}));if(i===7){r.answers.mae='我算得平均为 4 个百分点。';r.answers.blank=''}
+ }
+
+
+ if(i<10){
+  Object.assign(r.answers,{bma:'9.67',bmc:'10.75',brs:'0.314',fma:'4.00',fmc:'4.75',frs:'0.864',checkE:'-1.000'});
+  if(i<2)r.answers.repro='随机种子 42，课堂脚本 A，配置文件 rf.json。';
+  if(i===1){r.answers.checkE='';r.answers.interpret='顶位吸附更强。';}
+  if(i===4||i===5){r.answers.peer='独立复核。';r.answers.blank='';r.answers.repro='版本 A 的脚本。';}
+  if(i===4){r.answers.settings='PBE 泛函，核对 k 点。';r.answers.interpret='顶位吸附更强。'}
+  if(i===5){r.answers.reason='第 2 轮。';r.answers.explain='观察到偏差。'}
+  if(i===6||i===7){r.answers.axes='';r.answers.convert='';r.answers.problem='';r.answers.reason='';}
+  if(i===6){r.answers.explain='P5 偏差大。';r.answers.settings='';r.answers.repro='';}
+  if(i===7){r.answers.geometry='Cu(111) 表面的顶位。';r.answers.signed='';r.answers.interpret='';}
+  if(i===2){r.answers.fma='3.0';r.answers.reason='';r.answers.checkE='1'}
+  if(i===3){r.answers.repro='';r.answers.interpret='';r.answers.explain=''}
+  if(i===8){r.answers.pred='P4,A,62\nP4,B,64\nP5,C,63';r.answers.explain='P5 载体和训练论文不同，需复核载体与温度。'}
+  if(i===9)r.answers.blank='';
+ }
+ if(i<10&&i%2===0)c.pre.push({group,by:name,time:'演示收件',answers:Object.fromEntries(fields[2].map(([k])=>[k,r.answers[k]]))});
+ c.students.push(r)
+ });return c
+}
+function initial(){let c=demoClass();return {type:'catlab-book-v3',courses:[c],active:c.id}}
+let db,page=0,idx=0,search='',filter=-1,editing=false;
+
+function validateStep(a){
+ const z=parseRounds(a.rounds);if(!tex(a.dev)||!z.length||z.some(r=>!rowOK(r)||!tex(r.why)||!tex(r.note)))throw Error('阶段记录须有开发数据、已填完整的基线和本次记录。');
+ return Object.fromEntries(fields[1].map(([k])=>[k,tex(a[k])]))
+}
+function compareProgress(early,later){
+ if(!later||!later.rounds)return '等待个人作业';
+ if(tex(early.dev)!==tex(later.dev))return '开发数据或评估说明有变';
+ const x=parseRounds(early.rounds),y=parseRounds(later.rounds);
+ if(x.some((u,i)=>!y[i]||['model','why','mae','r2','note'].some(k=>tex(u[k])!==tex(y[i][k]))))return '早期记录有修改，请核对原因';
+ return y.length>x.length?'保留原记录，后续增加 '+(y.length-x.length)+' 轮':'与最终日志一致'
+}
+function snapshots(r){
+ const a=r.steps||[];
+ return (a.length?'<div class="between gap"><b>课堂阶段记录</b><small>'+a.length+' 份 · 按收件顺序</small></div>'+a.map((s,i)=>'<details><summary>第 '+(i+1)+' 次收件　'+esc(s.time)+' · 含基线 '+parseRounds(s.answers.rounds).length+' 次</summary><div class="evidence"><b>'+compareProgress(s.answers,r.answers)+'</b><p>'+esc(s.answers.dev)+'</p>'+sheet(s.answers.rounds)+'<p>'+esc(s.answers.reason)+'<br>'+esc(s.answers.repro)+'</p></div></details>').join(''):'<small>未收阶段记录，可核对个人作业中的优化日志。</small>')
+}
+
+let pane=0;
+const ml=r=>partVal(r.points.slice(0,12)),df=r=>partVal(part(r,4));
+function setPane(i){pane=i;render();window.scrollTo(0,0)}
+function openPane(i){pane=i;navi(1)}
+function compareKeys(a,b){let x=rows3(a),y=rows3(b);return x&&y&&x.size===y.size&&[...x].every(([k,v])=>y.get(k)===v)}
+function gradeData(r){let p=preFor(r);let a=selectedPre(r.answers,p);return p?.key?{...a,actual:p.key}:a}
+function truthEdit(){
+ let r=student(),p=preFor(r);if(!p)return;
+ modal('核准留出论文的实测值','<p>'+esc(r.group)+' 组　·　'+esc(p.answers.metric)+'</p><p>请粘贴独立核对的答案，行顺序可以不同。保存后，本组两人的复算都以教师答案为准，已确认的成绩须重新确认。</p><label class="field">论文编号、记录编号、实测值（无表头）<textarea id="answerKey" rows="7" maxlength="16000" placeholder="P4,A,57">'+esc(p.key||'')+'</textarea></label><p class="warn" id="keynote"></p>',btn('取消','closeD()')+btn('保存并复算','saveTruth()','','primary'))
+}
+function saveTruth(){
+ let r=student(),p=preFor(r),v=tex($('answerKey').value);
+ if(!metrics({...p.answers,actual:v})){$('keynote').textContent='实测值需与本组预测单逐一匹配，请检查重复、缺行及数值格式。';return}
+ if(!compareKeys(v,p.key))sameGroupChanged(course(),r.group);
+ p.key=v;p.verified=date();prep(course());persist();closeD();render();toast('已按教师核准的实测值复算')
+}
+function gradingCard(r){
+ let p=preFor(r),a=r.answers;
+ return '<div class="between gap"><b>留出论文复算</b>'+''+'</div><div class="notice '+(p&&p.key?'':'advice')+'">'+(p?'预测取自本组首次收件。'+(p.key?compareKeys(a.actual,p.key)?'实测与教师答案一致。':'实测采用教师答案，请核对个人作业的差异或缺项。':'实测由学生填写，待教师核对。'):'未收事前预测单。仅依据个人作业演算，请另核实提交时间和原始记录。')+'</div>'+card(gradeData(r))
+}
+function logBook(){
+ let data=[['学号','姓名','组号','版本或收件时间','目标及单位','轮次','模型及参数','改动与预期','开发 MAE','开发 R²','观察与决定','选用理由']];
+ for(let r of students())for(let part of [...(r.steps||[]),{time:'个人作业',answers:r.answers}])parseRounds(part.answers.rounds).forEach((z,i)=>data.push([r.sid,r.name,r.group,part.time,r.answers.metric||part.answers.dev,i||'基线',z.model,z.why,validN(z.mae)?+z.mae:z.mae,validN(z.r2)?+z.r2:z.r2,z.note,part.answers.reason]));
+ if(data.length===1)return toast('尚未收到优化记录');
+ csvOut(course().title+'_全班优化日志.csv',data)
+}
+function reviewCols(r){
+ let p=preFor(r),a=gradeData(r),v=metrics(a);
+ return [a.metric,p?'首次预测单':'个人作业',p?.key?'教师复核':'学生填报',r.steps?.length||0,parseRounds(r.answers.rounds).length,...[v?.base,v?.fin].flatMap(k=>[k?.mae,k?.macro,k?.r2])]
+}
+function instructions(){return '<details class="box above"><summary>优化和结果怎么打分？</summary><p><b>优化过程 30 分</b>　先核基线和数据版本，再看每次改动是否有理由、结果和取舍。一次有证据的回退可以得满分。重复运行同一配置不重复给分。</p><p><b>最终结果 30 分</b>　预测表现 12 分按开课前公布的目标评定。建议将逐条 MAE、逐篇 MAE 和异常偏差各分配 4 分。先统一目标、基线和留出论文，再看改进是否集中在个别论文。复算占 10 分，误差解释占 8 分。</p><p><b>DFT 20 分</b>　对同一化学问题比较结构或反应路径。可复核指定计算输出，按结构、能量依据和化学解释评分。</p></details>'}
+
+const course=()=>db.courses.find(c=>c.id===db.active),students=()=>course().students,student=()=>students()[idx],peers=r=>students().filter(x=>x.group===r.group&&x!==r),preFor=r=>course().pre.find(v=>v.group===r.group),state=r=>r.finished?3:!r.submitted?0:r.approvals?.some(Boolean)||r.manual?.some(Boolean)?2:1;
+const sum=a=>num(a.reduce((s,v)=>s+(v??0),0)),total=r=>sum(r.points),part=(r,i)=>r.points.slice(i*3,i*3+3),avg=a=>a.length?num(sum(a)/a.length):'—',complete=r=>r.points.every(x=>x!==null),maxima=rubric.flatMap(x=>x[3].map(y=>y[1])),joint=j=>rubric[Math.floor(j/3)][1],badge=n=>`<span class="badge bdot b${n}">${statusNames[n]}</span>`;
+function persist(){saveLocal(K,db)}
+function navi(n,j=-1){if(j>=0)idx=j;else if(n===1&&page!==1){let i=students().findIndex(x=>state(x)===1||state(x)===2);idx=Math.max(0,i)}page=n;search='';filter=-1;render();window.scrollTo(0,0)}
+function selectClass(i){db.active=db.courses[i].id;idx=0;persist();navi(0)}
+function header(t,sub,act){return `<div class="between hero"><div><h1>${t}</h1><div class="muted">${sub}</div></div><div class="actions">${act}</div></div>`}
+function render(){
+ let c=course();$('app').innerHTML=`<aside class="side">${brand}<div class="labelnav">教学管理</div>${titles.map((s,n)=>btn(s,'navi('+n+')',['home','edit','roster','rule'][n],'nav '+(page==n?'active':''))).join('')}<div class="push"></div>${btn('数据与备份','dataMenu()','box','nav')}${btn('使用帮助','help()','help','nav')}<div class="sidefoot"><b>教师工作台</b><br>教学演示 · v3.0</div></aside>
+ <div class="shell"><header class="bar"><div class="row">${ic('cap')}<select aria-label="切换班级" onchange="selectClass(+this.value)">${db.courses.map((a,i)=>`<option value="${i}" ${a===c?'selected':''}>${esc(a.title)}</option>`).join('')}</select>${c.demo?'<span class="badge b1">演示数据</span>':''}</div><div class="row"><span class="small" id="saved">${saveStatus()}</span>${btn('备份','backup()','down','link')}</div></header><div class="labband"><div><b>论文配套 · 教学版</b>请勿填写真实信息。关页前请导出记录。</div><nav aria-label="教学入口"><button type="button" onclick="tryExample()">复核示例作业</button><a href="student.html">学生实验单</a><a href="https://github.com/yuanqin111/catalyst-assessment" rel="noopener noreferrer" target="_blank" aria-label="查看 GitHub 源码（新标签页）">GitHub 源码</a></nav></div><main class="main" id="main"></main></div>`;
+ $('main').innerHTML=page===0?dashboard():page===1?grading():page===2?ledger():header('评分细则','模型预测 80 分　·　DFT 计算 20 分',btn('打印细则','printRubric()','rule'))+rulesUI()+instructions()+rubricView();
+ if($('rows'))refreshRows();if(page===1&&student())refreshScore()
+}
+function stat(k,n,t,cl=''){return `<div class="stat"><div class="sicon ${cl}">${ic(k)}</div><div><span>${t}</span><strong>${n}</strong></div></div>`}
+function dashboard(){
+ let a=students(),b=a.filter(r=>r.finished),n=a.length,m=b.length,ns=statusNames.map((t,i)=>a.filter(r=>state(r)===i).length),p=n?Math.round(100*m/n):0,colors=['#dfe4ef','#efb055','#9175dc','#4156d3'],s=0,donut=ns.map((v,i)=>{let f=s;s+=100*v/(n||1);return colors[i]+' '+f+'% '+s+'%'}).join(',');
+ return header('班级总览',course().demo?'模型预测 80 分，DFT 计算 20 分。选择“开始复核”，核对模拟作业中的预测误差和吸附能。':meta,btn('新建班级','newCourse()','plus')+btn('导入作业','importDocs()','up','primary'))+
+ `<div class="stats">${stat('user',n,'学生人数')+stat('ok',m,'已确认','mint')+stat('time',ns[1]+ns[2],'待复核','amber')+stat('graph',avg(b.map(total)),'已评分均分','lilac')}</div> ${dashboardReview()}${lanes(-1,["openPane(0)","openPane(1)"],["已评分均分 "+avg(b.map(ml))+" / 80　·　优化过程与最终结果各 30 分","已评分均分 "+avg(b.map(df))+" / 20　·　结构、能量与解释"])}
+ ${!n?`<section class="box above"><h2>开始第一次实验</h2><p class="muted space">先添加名单，或直接导入学生交回的 JSON 文件。单组最多两人。</p><div class="actions">${rosterActs()}</div></section>`:''}
+ <div class="insights"><section class="box"><div class="between above"><h2>各项得分率</h2><small>已评分 ${m} 人</small></div>
+ <div class="meterset">${rubric.map(([label,g],i)=>{let t=avg(b.map(r=>sum(part(r,i)))),v=m?t/maxPts(i)*100:0;return `<div class="meter"><span>${label}</span><div class="strip"><i style="width:${v}%;background:${i===4?'#ae702c':g?'#4156d3':'#8898ec'}"></i></div><small>${t} / ${maxPts(i)} 分</small></div>`}).join('')}</div><div class="row gap small muted"><i class="dot" style="color:#4156d3"></i>小组任务<i class="dot" style="color:#8898ec;margin-left:8px"></i>模型个人任务<i class="dot" style="color:#ae702c;margin-left:8px"></i>DFT 个人任务</div></section>
+ <section class="box"><div class="between"><h2>批阅进度</h2><small>${new Set(a.map(x=>x.group)).size} 组 · ${course().pre.length} 份预测单</small></div>
+ <div class="donutwrap"><div class="donut" style="background:${n?'conic-gradient('+donut+')':'#edf0f5'}"><div class="hole"><strong>${p}%</strong><small>已完成</small></div></div>
+ <div class="legend">${[3,2,1,0].map(i=>`<div class="row"><i class="dot" style="background:${colors[i]}"></i><span class="grow">${statusNames[i]}</span><b>${ns[i]} 人</b></div>`).join('')}</div></div></section></div>`+grid(false)
+}
+function rosterActs(){return btn('添加学生','newPerson()','plus')+btn('导入名单','roster()','up')}
+function ledger(){return header('成绩册','模型 80 分与 DFT 20 分相加，未确认的总分留空。',btn('导出复核明细','exportReviews()','down')+btn('导出全班优化日志','logBook()','down')+btn('打印成绩','printTable()','rule')+btn('导出正式成绩','exportGrades()','down','primary'))+`<div class="between above"><div class="actions">${rosterActs()}${btn('导入作业','importDocs()','up')}</div>${btn('查看小组预测单','preList()','book','link')}</div>`+grid(true)}
+function grid(wide){return `<section class="box padless"><div class="between pad"><div class="row"><h2>${wide?'分项成绩':'学生作业'}</h2><small id="count"></small></div><div class="actions"><label class="search">${ic('search')}<input id="q" aria-label="查找学生" placeholder="姓名、学号或组号" oninput="search=this.value;refreshRows()"></label><select id="filter" aria-label="按状态筛选" onchange="filter=+this.value;refreshRows()"><option value="-1">全部状态</option>${statusNames.map((s,i)=>`<option value="${i}">${s}</option>`).join('')}</select>${wide?'':btn('管理名单','navi(2)','','link')}</div></div>
+ <div class="scroller"><table><thead><tr><th>姓名 / 学号</th><th>组号</th><th>状态</th><th>机器初评</th>${wide?rubric.map((x,i)=>`<th>${x[0]}<br>${maxPts(i)} 分</th>`).join('')+'<th>模型 / 80</th>':'<th>模型 / 80</th><th>DFT / 20</th>'}<th>确认总分</th><th class="r">操作</th></tr></thead><tbody id="rows"></tbody></table></div></section>`}
+function partVal(a){return a.every(n=>n!==null)?sum(a):'—'}
+const scoped=(r,t)=>partVal(r.points.filter((_,j)=>joint(j)===t));
+function refreshRows(){let n=0;$('rows').innerHTML=students().map((r,i)=>{let st=state(r);if((filter>-1&&st!==filter)||![r.name,r.sid,r.group].some(x=>x.toLowerCase().includes(search.trim().toLowerCase())))return '';n++;
+ return `<tr><td><div class="row"><span class="avatar av${i%4}">${esc(r.name.slice(0,1))}</span><div><b>${esc(r.name)}</b><br><small>${esc(r.sid)}</small></div></div></td><td>${esc(r.group)}</td><td>${badge(st)}${r.steps?.length?'<br><small>阶段记录 '+r.steps.length+' 份</small>':''}</td><td class="reviewnum">${r.auto?partVal(r.auto)==='—'?'待补核':partVal(r.auto):'—'}</td>${page===2?rubric.map((_,k)=>'<td>'+partVal(part(r,k))+'</td>').join('')+'<td>'+ml(r)+'</td>':'<td>'+ml(r)+'</td><td>'+df(r)+'</td>'}<td class="score">${r.finished?total(r):'—'}</td><td class="r">${page===2&&!course().demo&&!r.submitted&&!r.steps?.length&&!preFor(r)&&r.points.every(x=>x===null)?btn('更正','correctPerson('+i+')','','link'):''}${btn(st===0?'录入评分':st===3?'查看':'复核','navi(1,'+i+')','next','link')}</td></tr>`}).join('')||'<tr><td colspan="10" class="empty">没有符合条件的学生</td></tr>';$('count').textContent=n+' 人'}
+function preList(){modal('小组事前预测单',course().pre.map(p=>`<details><summary>${esc(p.group)} 组 · ${esc(p.by)} · ${esc(p.time)}</summary><div class="evidence wrap">${esc(fields[2].map(([k,t])=>t+'\n'+(p.answers[k]||'')).join('\n'))}</div></details>`).join('')||'<p>还没有收取预测单。</p>')}
+function grading(){
+ let r=student();if(!r)return header('作业批阅','请先添加学生或导入作业。',btn('导入作业','importDocs()','up','primary')+btn('添加学生','newPerson()','plus'));
+ let m=peers(r)[0],p=preFor(r),f=r.answers;recordMeta(r);let z=automatic(r)?evaluateWork(r,course()):null;
+ let diff=m&&m.submitted&&r.submitted&&[...fields[0],...fields[2]].some(([k])=>tex(m.answers[k])!==tex(f[k]));
+ return header('作业批阅','机器按 15 项标准初评。核对作答与依据后，可直接修改右侧分数。',btn('返回列表','navi(0)')+btn('导入作业','importDocs()','up'))+
+ `<div class="box between above"><div class="row"><span class="avatar">${esc(r.name[0])}</span><div><b class="big">${esc(r.name)}</b>　<span id="st">${badge(state(r))}</span><br><small>学号 ${esc(r.sid)}　·　${esc(r.group)} 组　·　同伴 ${m?esc(m.name):'未登记'}</small></div></div>
+ <div class="actions"><select aria-label="选择学生" onchange="navi(1,+this.value)">${students().map((a,j)=>`<option value="${j}" ${j===idx?'selected':''}>${esc(a.name+' · '+a.sid)}</option>`).join('')}</select>${btn('下一位','navi(1,(idx+1)%students().length)')}</div></div> ${lanes(pane,["setPane(0)","setPane(1)"])}
+ <div class="gradegrid"><div class="stack">${r.submitted?notesView(r,z):''}${!r.submitted?'<div class="notice advice">尚未导入该生最终作业。手动给分时将标记为线下批阅，或先导入作业。</div>':''}
+ ${diff&&pane===0?'<div class="notice advice">两份作业的小组任务文字存在差异，请对照同伴原文后给分。</div>':''}
+ ${rubric.map(([title,team,h,parts],i)=>{if((i===4)!==(pane===1))return '';
+let evidence=ans=>fields[i].map(([k,t])=>k==='energy'?'':'<b>'+t+'</b>'+(k==='rounds'?sheet(ans[k]).replace(trace(ans[k]),''):'<p>'+esc(ans[k]||'未填写')+'</p>'+(k==='scatter'?plot(ans[k]):''))).join('');
+ return `<section class="box"><div class="between"><div class="subh"><span class="number">0${i+1}</span>${title} ${tag(i)}</div><div class="row"><b id="tot${i}"></b></div></div>
+ ${Object.keys(f).length?`<details ${i===4?'open':''}><summary>查看本次作答</summary><div class="evidence">${evidence(f)}</div></details>`:''}
+ ${team&&m?.submitted?`<details><summary>对照同伴 · ${esc(m.name)}</summary><div class="evidence">${evidence(m.answers)}</div></details>`:''}
+ ${i===2?`<div class="notice gap">${esc(grouping(p?.answers||f))}<br>${p?'已收预测单 · '+esc(p.time)+(fields[2].every(([k])=>tex(p.answers[k])===tex(f[k]))?'，分组、参数和两套预测均与作业一致。':'，与个人作业的分组、参数或预测信息有出入。'):'未收事前预测单。请另核实揭晓前的记录。'}</div>${p?`<details><summary>收取的预测单原件内容</summary><div class="evidence">${evidence(p.answers)}</div></details>`:''}`:''}
+ ${i===3?gradingCard(r):i===1?trace(f.rounds)+snapshots(r):i===4&&f.energy?echeck(f.energy):''}
+ ${parts.map(([t,cap,desc],x)=>{let j=i*3+x;return `<div class="criterion item"><div><b>${t}</b><small>${desc}</small></div><div class="row"><input title="教师复核分" id="s${j}" type="number" inputmode="decimal" min="0" step="0.1" max="${cap}" aria-label="${t}" value="${r.points[j]??''}" oninput="give(${j},this)" placeholder="–"><span class="muted">/ ${cap}</span></div></div>${autoItem(r,z,j)}`}).join('')}</section>`}).join('')}</div>
+ <aside class="sticky stack"><section class="box"><div class="between"><h2>评分汇总</h2><small id="rated"></small></div>${r.auto?'<div class="righthint between gap"><span>机器初评</span><b>'+(r.auto.includes(null)?'待补核':sum(r.auto)+' / 100')+'</b></div>':''}<div class="space"><div class="reviewheading" id="draftLabel"></div><span id="pts" class="points"></span> <span class="muted">/ 100</span><div class="strip"><i id="fill"></i></div></div>
+ <div class="rubrow mainrow rnum"><b>模型预测</b><b id="team"></b></div><div class="rubrow"><span>数据准备与验证</span><b id="dprep"></b></div><div class="rubrow"><span>优化过程</span><b id="process"></b></div><div class="rubrow"><span>最终结果</span><b id="finalsc"></b></div><div class="rubrow mainrow dk"><b>DFT 计算</b><b id="personal"></b></div>
+${reviewTools(r)}<div class="extra gap">数据准备、分组验证合计 20 分组内共享。调整共享分会撤销同伴的模型复核。</div><label class="field"><span id="marknote"></span><textarea id="markmemo" rows="2" maxlength="1200" placeholder="如原始计算正确，补回指标分" oninput="student().note=this.value;persist()">${esc(r.note)}</textarea></label>
+ <label class="field">教师评语<textarea id="comment" rows="2" maxlength="4000" placeholder="写下做得好的地方及下一步建议…" oninput="student().feedback=this.value;persist()">${esc(r.feedback)}</textarea></label>
+ <div class="gap sblock"><button id="completegrade" onclick="finalize()">确认成绩</button>${btn('打印个人反馈','feedback()','rule')}</div><div class="extra gap" id="hint"></div>${eventList(r)}</section></aside></div>`
+}
+function change(j,x){return staffEdit(j,x,true)}
+
+
+
+
+
+
+function give(j,e){let x=e.value===''?null:+e.value;if(e.validity.badInput||x!==null&&(!isFinite(x)||x<0||x>maxima[j]||Math.abs(10*x-Math.round(10*x))>1e-7)){e.value=student().points[j]??'';toast('请输入 0 到 '+maxima[j]+' 分，最多一位小数。');return}if(!change(j,x))e.value=student().points[j]??'';refreshScore()}
+
+function refreshScore(){let r=student(),k=r.points.filter(x=>x!==null).length;$('st').innerHTML=badge(state(r));$('rated').textContent=k+' / 15 项';$('pts').textContent=total(r);$('fill').style.width=total(r)+'%';$('team').textContent=ml(r)+' / 80';$('personal').textContent=df(r)+' / 20';$('dprep').textContent=scoped(r,true)+' / 20';$('process').textContent=partVal(part(r,1))+' / 30';$('finalsc').textContent=partVal(part(r,3))+' / 30';for(let i=0;i<5;i++)if($('tot'+i))$('tot'+i).textContent=partVal(part(r,i))+' / '+maxPts(i);$('hint').textContent=r.finished?'已确认 · '+r.finished:complete(r)?'分数已填完，请确认成绩。':'上方为已填项目小计，未确认不计入班级均分。';refreshReview(r)}
+
+function exportGrades(){if(!students().length)return toast('当前名单为空');let head=['班级','学号','姓名','组号','状态','事前预测单收取时间',...rubric.flatMap(x=>x[3].map(y=>y[0])),...rubric.map(x=>x[0]),'模型预测（80）','DFT（20）','总分','评语','确认时间','目标与单位','预测依据','实测依据','阶段收件数','开发记录数含基线','基线逐条MAE','基线逐篇MAE','基线R²','最终逐条MAE','最终逐篇MAE','最终R²'];
+ csvOut((course().demo?'演示_':'')+course().title+'_成绩.csv',[head,...students().map(r=>[course().title,r.sid,r.name,r.group,statusNames[state(r)],preFor(r)?.time,...(r.finished?[...r.points,...rubric.map((x,i)=>partVal(part(r,i))),ml(r),df(r)]:Array(22).fill(null)),r.finished?total(r):'',r.finished?r.feedback:'',r.finished,...reviewCols(r)])])}
+function csvOut(n,a){let quote=v=>{let s=v==null||v==='—'?'':String(v);if(typeof v!=='number'&&/^[\s]*[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};download(n,'\ufeff'+a.map(row=>row.map(quote).join(',')).join('\r\n'),'text/csv;charset=utf-8')}
+function feedback(){let r=student();if(!r.finished)return toast('请先确认成绩，再打印个人反馈。');printIt(`<h1>催化实验 · 个人评价单</h1><p>${esc(course().title)}　${esc(r.name)}　${esc(r.sid)}　${esc(r.group)} 组</p><h2>总分 ${total(r)} / 100　　模型预测 ${ml(r)} / 80　　DFT ${df(r)} / 20</h2><table><thead><tr><th>项目</th><th>核查内容</th><th>满分</th><th>得分</th></tr></thead><tbody>${rubric.map(([t,g,h,x],i)=>x.map(([s,max],j)=>`<tr><td>${t} · ${g?'双人':'个人'}</td><td>${s}</td><td>${max}</td><td>${r.points[i*3+j]}</td></tr>`).join('')).join('')}</tbody></table><h2>教师评语</h2><p class="wrap">${esc(r.feedback||'—')}</p><small>确认时间　${esc(r.finished)}</small>`)}
+function printTable(){printIt(`<h1>${esc(course().title)} · 成绩册</h1><p>${meta}</p><table><thead><tr>${['学号','姓名','组号',...rubric.map(x=>x[0]),'模型小计','总分','状态'].map(v=>'<th>'+v+'</th>').join('')}</tr></thead><tbody>${students().map(r=>'<tr>'+[r.sid,r.name,r.group,...(r.finished?[...rubric.map((_,i)=>partVal(part(r,i))),ml(r)]:Array(6).fill(null)),r.finished?total(r):'—',statusNames[state(r)]].map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')}</tbody></table>`)}
+function printRubric(){printIt('<h1>催化实验 · 评分细则</h1>'+'<p>'+esc(ruleNote(course()))+'</p>'+rubricView())}
+function newCourse(){modal('新建班级','<label class="field">班级名称<input id="cn" maxlength="60" placeholder="例如 教学练习"></label><p>请使用虚构班名和编号。若已在学生实验单中载入示例，请将班级命名为“教学练习”，再导入导出的模拟作业。</p>',btn('取消','closeD()')+btn('创建班级','createCourse()','','primary'));$('cn').focus()}
+function createCourse(){let t=tex($('cn').value);if(!t||db.courses.some(c=>c.title===t))return alert('班级名不能为空或重复。');db.courses.push(makeCourse(t));closeD();selectClass(db.courses.length-1);toast('已创建空班级')}
+function nonDemo(){if(course().demo){modal('请先新建练习班级','<p>内置演示班用于练习复核。如需试用导入，请新建班级并使用模拟资料。</p>',btn('取消','closeD()')+btn('新建班级','newCourse()','plus','primary'));return false}return true}
+function add(c,sid,name,group){
+ for(let x of [sid,name,group])if(typeof x!=='string'||!tex(x)||x.length>60||/[\r\n]/.test(x))throw Error('学号、姓名和组号都必须填写，且不超过 60 字。');
+ let r=c.students.find(s=>s.sid===sid);if(r){if(r.name!==name||r.group!==group)throw Error('学号 '+sid+' 已登记为 '+r.name+'，组号 '+r.group+'。请核实学号或组号。');return r}
+ let p=c.students.filter(v=>v.group===group);
+ if(p.length>=2)throw Error(group+' 组已经有两人，请检查组号。');
+ r=record(sid,name,group);if(p[0])r.points=p[0].points.map((x,j)=>joint(j)?x:null);recordMeta(r);if(p[0])r.manual=r.manual.map((v,j)=>joint(j)&&!!p[0].manual?.[j]);c.students.push(r);return r
+}
+function correctPerson(i){
+ let r=students()[i];if(!r||r.submitted||r.steps?.length||preFor(r)||r.points.some(x=>x!==null))return toast('已有关联记录，不能更改身份。');
+ modal('更正空白名单', ['学号','姓名','组号'].map((t,j)=>`<label class="field">${t}<input id="fix${j}" maxlength="60" value="${esc([r.sid,r.name,r.group][j])}"></label>`).join('')+'<p>仅可修改还没有作业、分数和预测单的名单项。</p>',btn('取消','closeD()')+'<button id="changeRecord" class="primary">保存更正</button>');
+ $('changeRecord').onclick=()=>{try{let c=structuredClone(course());c.students.splice(i,1);let vals=[0,1,2].map(j=>tex($('fix'+j).value));if(c.students.some(x=>x.sid===vals[0]))throw Error('该学号已登记。');let v=add(c,...vals);v.feedback=r.feedback;c.students.splice(i,0,c.students.pop());commit(c);toast('名单已更正')}catch(e){alert(e.message)}}
+}
+function newPerson(){if(!nonDemo())return;modal('添加学生',['学号','姓名','组号'].map((s,i)=>`<label class="field">${s}<input id="in${i}" maxlength="60"></label>`).join(''),btn('取消','closeD()')+btn('添加','addManual()','plus','primary'))}
+function addManual(){try{let count=students().length;add(course(),...[0,1,2].map(i=>tex($('in'+i).value)));if(count===students().length)throw Error('名单中已有此人。');closeD();persist();navi(2)}catch(e){alert(e.message)}}
+function roster(){if(!nonDemo())return;modal('导入学生名单',`<p>按「学号、姓名、组号」三列排列。可直接从 Excel 复制粘贴，或选择 UTF-8 CSV。组号必须一致，01 和 1 会分到不同组。</p><div class="actions">${btn('下载模板','template()','down')+btn('读取 CSV','rosterCSV()','up')}</div><label class="field">名单<textarea id="names" rows="8" placeholder="学号,姓名,组号&#10;001,李同学,01&#10;002,陈同学,01"></textarea></label><p>导入会补充名单并跳过完全相同的行，不覆盖原成绩。</p>`,btn('取消','closeD()')+btn('确认导入','applyList()','','primary'))}
+function template(){csvOut('空白名单模板.csv',[['学号','姓名','组号']])}
+function rosterCSV(){picker('.csv,.txt,.tsv',false,async fs=>{let str=await readFile(fs[0]);if(str.includes('\ufffd'))throw Error('请在 Excel 里另存为 CSV UTF-8，或复制三列后粘贴。');$('names').value=str})}
+function commit(c){prep(c);db.courses[db.courses.findIndex(x=>x.id===db.active)]=c;persist();closeD();navi(2)}
+function applyList(){try{let c=structuredClone(course()),n=c.students.length,lines=$('names').value.split(/\r?\n/).filter(x=>x.trim());if(!lines.length)throw Error('请先填写名单。');lines.forEach((s,i)=>{let a=s.split(/[,，\t]/).map(x=>tex(x).replace(/^"|"$/g,'').trim());if(a.length!==3)throw Error('第 '+(i+1)+' 行不是三列。');if(i===0&&a[0]==='学号')return;add(c,...a)});commit(c);toast('新增 '+(c.students.length-n)+' 人')}catch(e){alert(e.message)}}
+function checkAnswers(x){
+ if(!x||Object.getPrototypeOf(x)!==Object.prototype)throw Error('文件缺少作答内容');
+ let out={};for(let [k]of allFields){if(!(k in x))continue;if(typeof x[k]!=='string'||x[k].length>(k==='rounds'?90000:16000))throw Error('作答格式不正确。');out[k]=x[k]}
+ return out
+}
+function importDocs(){if(!nonDemo())return;let id=db.active;picker('.json',true,async fs=>{
+ let c=structuredClone(course()),work=0,steps=0,pre=0,replace=[],skipped=0,seen=new Set(),notes=[];
+ if(c.id!==id)throw Error('请在原班级中导入。');
+ for(let f of fs){
+  let o=parse(await readFile(f));if(!['catlab-work-v2','catlab-pred-v2','catlab-progress-v2'].includes(o.type))throw Error('只能导入学生端的作业、阶段记录或事前预测单。');
+  if(o.course!==c.title)throw Error(f.name+' 的班级为「'+o.course+'」，与当前班级不符。请切换班级，或请学生核对班名。');
+  let r=add(c,o.sid,o.name,o.group),as=checkAnswers(o.answers),first=o.type==='catlab-pred-v2',key=first?'p'+o.group:'w'+o.sid;
+  if(o.type==='catlab-progress-v2'){
+   let a=validateStep(as);r.steps??=[];
+   if(r.steps.some(q=>JSON.stringify(q.answers)===JSON.stringify(a))){skipped++;continue}
+   let late=r.submitted||c.pre.some(q=>q.group===r.group);
+   r.steps.push({answers:a,time:date()+(late?'（锁定或交作业后收到）':'')});steps++;clearReview(r,0);
+   if(r.finished){r.finished='';notes.push(r.name+' 有新阶段记录，请复核。')}continue
+  }
+  if(seen.has(key))throw Error('本次同时选了同一人多份作业或同一组多份预测单，请一次选一份。');seen.add(key);
+  let p=c.pre.find(x=>x.group===o.group);
+  if(first){
+   if(gate(as))throw Error(gate(as));
+   if(p){if(fields[2].some(([k])=>tex(p.answers[k])!==tex(as[k])))throw Error('已留存 '+o.group+' 组第一份预测单，不允许覆盖。');skipped++;continue}
+   let team=c.students.filter(x=>x.group===o.group);
+   let late=team.some(x=>x.submitted);if(late)notes.push(o.group+' 组先交作业后补预测单，时间须另行核实。');
+   for(let v of team)if(v.finished){v.finished='';notes.push(v.name+' 的分数需重确认。')}
+   c.pre.push({group:o.group,by:o.name,answers:as,time:date()+(late?'（作业后补交）':'')});pre++;sameGroupChanged(c,o.group);
+  }else{
+   if(r.submitted&&JSON.stringify(as)===JSON.stringify(r.answers)){skipped++;continue}
+   if(r.submitted)replace.push(r.name+'（'+r.sid+'）');
+   let other=c.students.find(x=>x.group===r.group&&x!==r);
+   if(other?.finished&&[...fields[0],...fields[2]].some(([k])=>tex(as[k])!==tex(other.answers[k]))){other.finished='';notes.push(other.name+' 的双人作业需重核。')}
+   let changedGroup=!r.submitted||[...fields[0],...fields[2]].some(([k])=>tex(as[k])!==tex(r.answers[k]));if(changedGroup)sameGroupChanged(c,r.group);clearReview(r);r.answers=as;r.submitted=date();r.note='';work++
+  }
+ }
+ modal('核对导入内容',`<p>${esc(c.title)}　·　阶段记录 ${steps} 份，作业 ${work} 份，预测单 ${pre} 份，跳过相同文件 ${skipped} 份。</p><p>名单新增 ${c.students.length-students().length} 人。</p>${replace.length?'<p class="notice advice">将替换 '+esc(replace.join('、'))+' 的原作业。重算机器分，保留人工改分和评语，需重新复核。</p>':''}<p>${esc(notes.join(' '))}</p><p>个人作业导入后自动初评，待教师复核。预测单以本机首次收取时间登记。请另行核对实际揭晓时间。</p>`,btn('取消','closeD()')+'<button class="primary" id="approve">确认导入</button>');
+ $('approve').onclick=()=>{if(id!==db.active)return;commit(c);toast('已导入 · '+steps+' 份阶段记录，'+work+' 份作业已初评，'+pre+' 份预测单')}
+})}
+function backup(){download('催化实验_全部班级备份_'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(db,null,2));toast('备份包含成绩和个人信息，请妥善保存')}
+function dataMenu(){modal('数据与备份',`<p>本教学版只在当前标签页暂存模拟记录。关闭前可下载 JSON 备份，请勿导入真实学生资料。</p><div class="sblock gap">${btn('下载完整备份','backup()','down','primary')+btn('从备份恢复班级副本','restore()','up')+btn('导出本班成绩 CSV','exportGrades()','roster')}</div><p>恢复将新建班级副本。请勿将教师备份或成绩册发给学生。</p>`)}
+function validate(c){if(!c||typeof c.title!=='string'||!tex(c.title)||!Array.isArray(c.students)||!Array.isArray(c.pre))throw Error('备份结构无效。');
+ let copy=makeCourse(c.title.slice(0,60),!!c.demo);
+ for(let x of c.students){
+ if(copy.students.some(y=>y.sid===x.sid)||!Array.isArray(x.points)||x.points.length!==15||x.points.some((v,i)=>v!==null&&(!Number.isFinite(v)||v<0||v>maxima[i]))||x.finished&&!complete(x))throw Error('存在无效成绩或重复学号。');
+ let r=add(copy,x.sid,x.name,x.group);if(copy.students.some(y=>y!==r&&y.group==r.group)&&r.points.some((v,j)=>joint(j)&&v!==x.points[j]))throw Error('同一组共享分数不一致。');
+ r.steps=(x.steps||[]).map(q=>({time:tex(q.time),answers:validateStep(checkAnswers(q.answers))}));Object.assign(r,{points:x.points,submitted:tex(x.submitted),finished:tex(x.finished),feedback:tex(x.feedback),answers:checkAnswers(x.answers)})
+ }
+ for(let p of c.pre){if(!copy.students.some(x=>x.group===p.group)||copy.pre.some(x=>x.group===p.group))throw Error('预测单与名单不匹配。');if(gate(p.answers)||p.key&&!metrics({...p.answers,actual:p.key}))throw Error("备份预测或实测值有误。");copy.pre.push({group:p.group,answers:checkAnswers(p.answers),by:tex(p.by),time:tex(p.time),key:tex(p.key),verified:tex(p.verified)})}
+ validateMeta(c,copy);return copy
+}
+function restore(){picker('.json',false,async fs=>{
+ let o=parse(await readFile(fs[0]));if(!['catlab-book-v2','catlab-book-v3'].includes(o.type)||!Array.isArray(o.courses)||!o.courses.length)throw Error('请使用教师端下载的完整备份。');
+ let cs=o.courses.map(validate),titles=new Set(db.courses.map(x=>x.title));for(let c of cs){let a=c.title,j=1;while(titles.has(c.title))c.title=a.slice(0,48)+'（副本'+j+++'）';titles.add(c.title)}
+ modal('恢复班级副本','<p>'+esc(cs.map(c=>c.title+' · '+c.students.length+' 人').join('，'))+'</p><p>本机已有成绩保留。同名班级会另存为副本，后续作业请核对班名。</p>',btn('取消','closeD()')+'<button class="primary" id="okrestore">确认恢复</button>');$('okrestore').onclick=()=>{let first=db.courses.length;db.courses.push(...cs);closeD();selectClass(first+Math.max(0,o.courses.findIndex(a=>a.id===o.active)))}
+})}
+function help(){modal('机器初评与人工复核','<p>① 新建班级，在评分细则中确认误差降幅标准。按相同目标、单位和留出论文组织一个班。</p><p>② 导入阶段记录，公布实测前先收小组预测单。导入个人作业会自动给出 15 项初评，支持批量收件。</p><p>③ 在模型页录入教师实测值，核实基线及分组。点“查看依据”了解每项分值，直接改分即可。DFT 页需核实原始输出、能量参照和化学解释。</p><p>④ 两个模块分别确认核对，改分时填写理由，再确认入册。成绩册可分别导出正式成绩与包含机器建议的复核明细。</p><p>演示班全部为模拟资料。点击“复核示例作业”，对照自报误差与复算值，再核对吸附能符号。请勿输入真实成绩和身份信息。</p>')}
+
+// 各项初评独立于教师改分。开放题只检查信息线索，教师核对其含义。
+const algo='3.0.1', automatic=r=>!!r.submitted&&r.submitted!=='线下批阅', policy=c=>c.policy||{target:10,limit:10};
+const sameRows=(a,b)=>compareKeys(a,b)||tex(a)===tex(b);
+function splitIDs(x){return [...new Set(tex(x).toLowerCase().split(/[，、,;；\s]+/).filter(Boolean))].sort()}
+const verifiedPaper=(a,b)=>fields[2].every(([k])=>['basepred','pred'].includes(k)?sameRows(a[k],b[k]):['test','train'].includes(k)?JSON.stringify(splitIDs(a[k]))===JSON.stringify(splitIDs(b[k])):tex(a[k])===tex(b[k]));
+function perfScore(x,y,p){
+ if(x===0)return y===0?4:0;
+ let d=(x-y)*100/x;
+ return y===0||d>=p.target-1e-9?4:d>1e-9?3:d>=-1e-9?2:d>=-p.limit-1e-9?1:0
+}
+function ruleNote(c){
+ let {target,limit}=policy(c);
+ return '逐条 MAE、逐篇 MAE、最大单条绝对误差各 4 分。相对同组基线，误差减少至少 '+target+'% 或降至零得 4 分，改善未达标 3 分，持平 2 分，上升不超过 '+limit+'% 得 1 分，超出得 0 分。基线为零时，保持零得 4 分，其余得 0 分。'
+}
+function evaluateWork(r,c){
+ let team=c.students.filter(x=>x.group===r.group&&automatic(x)),p=c.pre.find(x=>x.group===r.group),g=team.find(x=>x.name===p?.by)||team[0]||r;
+ const a=r.answers,b=g.answers,v=p?.answers||b,f=p?.answers||a,marks=[],flags=[[],[]],t=policy(c),warn=(m,l=0)=>flags[l].push(m);
+ const textOk=s=>!!tex(s)&&!/^([无略同上空暂无待补未填不详缺失未知待定]|无|略|暂无|同上|无内容|不知道|未填|未完成|待补|未做|不清楚|不适用|未提供|NA|N\/A|test|todo|null|[\s.。…—_?？-]+)$/i.test(tex(s))&&!/^(.)\1{3,}$/u.test(tex(s));
+ const has=(s,re)=>textOk(s)&&re.test(s), match=(x,y,delta)=>validN(x)&&isFinite(y)&&Math.abs(+x-y)<=delta+1e-9;
+ function mark(items,hint='',pending=false){
+  const rows=items.map(([n,y,name])=>({n,got:typeof y==='number'?y:y?n:0,name}));
+  if(sum(rows.map(x=>x.n))!==maxima[marks.length])throw Error('分值与量表不一致');
+  marks.push({value:pending?null:sum(rows.map(x=>x.got)),rows,hint});
+ }
+ let src=team.length>1?'小组依据取自 '+g.name+' 的数据准备。':'';
+ if(team.some(x=>fields[0].some(([k])=>tex(x.answers[k])!==tex(b[k]))))warn('同组数据准备有差异，请核对两份原文。');
+ if(!p)warn('缺少事前预测单。请核对预测时间和基线。');
+ if(p&&!verifiedPaper(a,p.answers))warn('个人作业与首次预测单不一致，已按首次预测单计算。');
+ if(!p&&team.some(x=>!verifiedPaper(x.answers,b)))warn('组员的预测记录不同，请核对共同提交版。');
+ if(p?.key&&!compareKeys(p.key,a.actual))warn('个人实测与教师答案不符或缺项，已按教师答案复算。');
+ if(!p?.key)warn('实测值尚未由教师核准，留出表现仅作参考。');
+ const bad=gate(f),m=metrics({...f,actual:p?.key||a.actual});
+ if(!m)warn(bad||'实测与预测无法配对，须人工核定表现分。');
+ if(bad&&!p)warn('个人预测表不合规，请核查是否有训练与留出重叠。');
+ if((r.steps||[]).some(z=>/锁定或交作业后收到/.test(z.time)))warn('存在事后收到的阶段记录，请核对原始时间。');
+ if((r.steps||[]).some(z=>/有变|不一致|被改|变更|修改|缺失/.test(compareProgress(z.answers,a))))warn('阶段记录和最终日志不一致，请查看修改内容。');
+ mark([[1,has(b.source,/10\.\d{4,9}\/|第?\s*\d+\s*页|[图表]\s*[sS]?\d+|\b(?:p|fig|table)\.?\s*\d/i),'文献定位'],[1,has(b.sample,/样品|催化剂|[a-z]{2}/i),'样品信息'],[1,has(b.sample,/\d\s*(?:K|°|℃|MPa|bar|%|ppm|mL|h|：|:)/i),'带量纲读数或配比']],src);
+ mark([[1,textOk(b.basis),'指标定义'],[1,has(b.basis,/分母|每|质量|物质的量|按|计入|基准|摩尔|入口|出口/),'计量依据'],[1,has(b.convert,/\d|相同|一致|无需|不需|不变|不换算|原单位/),'换算或沿用理由'],[1,has(b.blank,/缺|零|0|异常|空|未报|未给|未列|未检/),'缺失或异常处理']]);
+ mark([[1,has(b.peer,/核|检查|比对|一致|分别|独立/),'复核过程'],[1,has(b.peer,/一致|分歧|差异|保留|修正|更正|剔除|重读|相符/),'复核结论'],[1,textOk(b.axes),'分布说明']]);
+ const rr=parseRounds(a.rounds),base=rr[0],good=z=>!!z&&!!rowOK(z),later=rr.slice(1),norm=z=>tex(z?.model).toLowerCase().replace(/\s/g,'');
+ let seen=new Set([norm(base)]),distinct=later.filter(z=>{if(!good(z)||seen.has(norm(z)))return false;seen.add(norm(z));return true});
+ let goodBase=good(base);
+ if(!goodBase||!distinct.length)warn('未识别到有效基线及不同配置的后续记录，请检查优化过程。');
+ if(rr.some(z=>!good(z)))warn('有轮次的 MAE 或 R² 无效。');
+ mark([[2,goodBase,'有效基线和 MAE'],[2,goodBase&&textOk(base.why)&&textOk(base.note),'对照理由及观察'],[2,has(a.dev,/版本|版|数据集|训练集|开发集|[vV]\d|数据快照/),'数据版本或范围'],[2,has(a.dev,/分组|留一|轮流|交叉|留出|训练论文|按论文|group/i),'验证方法']]);
+ const reasons=distinct.some(z=>textOk(z.why)),decision=distinct.some(z=>textOk(z.why)&&textOk(z.note)),allgood=goodBase&&later.length>0&&rr.every(z=>good(z)&&textOk(z.why)&&textOk(z.note));
+ mark([[4,goodBase&&distinct.length>0,'不同配置及有效 MAE'],[3,reasons,'改动理由'],[3,decision,'结果与取舍记录'],[2,distinct.length>0&&allgood,'各轮证据完整']],(goodBase?'基线 MAE '+fmt(+base.mae)+'。':'基线待核。')+'后续识别 '+distinct.length+' 种不同写法的有效配置。重复配置不累加，退步与回退照常计过程分。');
+ mark([[3,has(a.reason,/轮|基线|模型|配置|方案|最终/),'指出选用方案'],[3,has(a.reason,/降|升|低|高|稳|差|拟合|退|更|优|劣|成本|相近|简单|泛化|MAE|R²|更少|波动/i),'取舍依据'],[2,has(a.repro,/种子|seed|random|确定性|无随机/i),'随机性说明'],[2,has(a.repro,/文件|路径|脚本|日志|版本|代码|配置|\.py|\.csv|\.ipynb|\.json|\.ya?ml|仓库|commit/i),'复现位置或版本']]);
+ if(!textOk(a.repro)||!textOk(a.reason))warn('复现依据或选用理由缺失。');
+ let tr=splitIDs(v.train),te=splitIDs(v.test),split=tr.length&&te.length&&!tr.some(x=>te.includes(x));
+ if(!split)warn('组内训练与留出论文编号缺失或交叉，需核实。');
+ mark([[1,tr.length>0,'训练清单'],[1,te.length>0,'留出清单'],[2,!!split,'两份编号无交集']],'仅比较所填论文编号，需检查别名和同源样本。');
+ mark([[1,has(v.feature,/温|压|材料|组成|流量|结构|空速|表面|量|比例|负载|位点|温度|输入|进料|特征|bet|ratio/i),'输入特征'],[1,has(v.feature,/排除|不用|不使用|不含|不作|去除|剔除|删除|隔离|不纳入|禁止|移除|不进/),'排除说明'],[1,has(v.feature,/实测|衍生|反推|泄漏|性能|编号|论文|样品名|目标|预测前|标签|已知/),'泄漏风险线索']],'请核对程序中的实际输入与预处理范围。');
+ let late=p&&/补交/.test(p.time);
+ if(late)warn('预测单在个人作业后补交，需核实揭晓时间。');
+ mark([[1,!!p,'有首次收件'],[1,!!p&&!gate(p.answers),'基线与预测逐一配对'],[1,!!p&&!late,'收件时未标为补交']],'本机收件时间不能证明真实揭晓时间。');
+ if(m&&/%|％|百分|百分点/.test(f.metric)){
+   let outside=[p?.key||a.actual,f.pred,f.basepred].some(x=>[...rows3(x).values()].some(v=>v<0||v>100));
+   if(outside)warn('百分比目标出现范围外数值，需核对单位。保留原值。')
+ }
+ if(m&&(m.base.mae===0||m.fin.mae===0))warn('检测到零误差，请核实是否使用了揭晓前的预测。');
+ if(m&&!isFinite(m.fin.r2)&&m.fin.r2!==null)warn('R² 超出计算范围，请核对量纲。');
+ const worst=z=>Math.max(...z.points.map(w=>Math.abs(w[2])));
+ let comp=m?[[m.base.mae,m.fin.mae],[m.base.macro,m.fin.macro],[worst(m.base),worst(m.fin)]]:null;
+ mark(['逐条 MAE','逐篇 MAE','最大绝对偏差'].map((s,i)=>[4,comp?perfScore(...comp[i],t):false,s+(comp?'　'+fmt(comp[i][0])+' → '+fmt(comp[i][1]):'')]),m?(p?'首次预测单':'个人预测')+' · '+(p?.key?'教师实测':'学生实测，待核')+'。'+ruleNote(c):'记录无法配对，本项等教师给分。',!m);
+ let checked=metricFields.map(([k,label],i)=>{
+  let val=m?[m.base.mae,m.base.macro,m.base.r2,m.fin.mae,m.fin.macro,m.fin.r2][i]:undefined;
+  let right=!!m&&(val===null?/^(?:NA|不适用|无定义|N\/A)$/i.test(tex(a[k])):match(a[k],val,i%3===2?.0005:.005));
+  return [1,right,label+'　'+(tex(a[k]).slice(0,24)||'未填')+' / '+(val===null?'不适用':fmt(val))]
+ });
+ if(checked.some(x=>!x[1]))warn('个人指标有缺项或与复算值不符，请查文字计算过程。');
+ mark([[2,!!m&&compareKeys(a.actual,p?.key||a.actual),'实测记录匹配'],[1,has(a.signed,/高估|低估|高于|低于|偏高|偏低|为零|相等|无偏差|一致|正偏|负偏/),'说明偏差方向'],[1,has(a.mae,/MAE|逐条|逐篇|平均|R²|R2|百分点|分母|绝对|无法定义/i),'指标说明'],...checked],'各指标列出自报值 / 平台复算值。旧作业只在文字中作答时，请按原文补核。');
+ mark([[2,textOk(a.explain),'偏差说明'],[2,has(a.explain,/材料|催化|载体|温|压|表面|金属|助剂|空速|组成|进料|样品|浓度|位点|配比|误差来源|缺失/),'材料或条件因素'],[2,!!m&&has(a.explain,/论文|图|表|文献|原文|记录|DOI/i)||!!m&&tex(a.explain).toLowerCase().includes(m.fin.worst[0]),'文献定位线索'],[2,has(a.explain,/检查|核|测|验证|补|比较|对照|重做|尝试|改变|控制|调整/),'后续验证']]);
+ mark([[2,textOk(a.problem),'实验问题'],[2,has(a.geometry,/位|晶|面|表面|团簇|结构|吸附|键|构型|模型|slab/i),'结构或位点'],[2,has(a.geometry,/对照|比较|分别|不同|相比|相同|两种|与|和|vs/i),'对照设计']]);
+ const e=eobj(a.energy),inputs=[e.a,e.b,...(e.kind?[]:[e.c])],ready=inputs.every(validN),ev=ready?+e.a-(+e.b)-(e.kind?0:+e.c):null,energyOK=ready&&match(a.checkE,ev,.0005);
+ if(!has(a.settings,/\d|达到收敛|已收敛|收敛通过|满足收敛|未收敛/))warn('未识别到参数数值或收敛结论，需查看原始输出。',1);
+ if(!energyOK)warn(ready?'能量自报值缺失或与复算不符，请查算式和参照态。':'无可复算的标准能量输入，请核对原始推导。',1);
+ if(e.kind===2&&ready&&ev<0)warn('正向能垒为负，请核查过渡态和初态。',1);
+ mark([[1,textOk(a.method),'计算来源'],[1,has(a.settings,/泛函|截断|基组|k\s*点|自旋|PBE|eV|k[- ]?point/i),'计算参数'],[1,has(a.settings,/收敛|阈值|误差|容差|converg/i),'收敛说明'],[1,has(a.derivation,/eV|电子伏/i),'能量单位'],[1,has(a.derivation,/[−=+\-]|参考|参照|初态|终态|过渡态|表面/),'参照或运算线索'],[1,ready,'原始能量项齐全'],[2,energyOK,'自报数值与复算一致']],ready?recipes[e.kind][0]+'复算 '+fmt(ev)+' eV。自报 '+(tex(a.checkE).slice(0,24)||'未填')+'。':'非标准参照、自由能及手写推导请人工核分。');
+ mark([[2,textOk(a.interpret),'解释结果'],[2,has(a.interpret,/更|比较|高|低|强|弱|差|位点|构型|吸附|增|减|相近|类似/),'对照差别'],[2,has(a.interpret,/需|尚|局限|限制|不能|无法|补|待|验证|不足|未|可能|不确定/),'局限或后续证据']]);
+ return {marks,flags,values:marks.map(q=>q.value)};
+}
+
+
+const bools=()=>Array(15).fill(false), keyname=j=>rubric[Math.floor(j/3)][3][j%3][0];
+function recordMeta(r){
+ r.manual??=bools();r.approvals??=['',''];r.events??=[];r.note??='';
+}
+function clearReview(r,side){
+ recordMeta(r);
+ if(r.finished)r.note='';
+ r.finished='';
+ if(side==null)r.approvals=['',''];else r.approvals[side]='';
+}
+function prep(c,legacy=false){
+ const people=c.students;
+ for(const r of people){
+  recordMeta(r);
+  if(legacy){
+   r.manual=r.points.map(x=>x!==null);
+   if(r.finished){r.approvals=[r.finished,r.finished];r.legacy=true}
+  }
+  if(!automatic(r)){r.auto=null;continue}
+  let next=evaluateWork(r,c).values;
+  if(!r.auto||JSON.stringify(next)!==JSON.stringify(r.auto)||r.ver!==algo){
+   if(!legacy){
+    if(!r.auto||r.ver!==algo)clearReview(r);
+    else for(let i of [0,1])if(next.some((x,j)=>+(j>=12)===i&&x!==r.auto[j]))clearReview(r,i)
+   }
+   r.marked=date();r.auto=next;r.ver=algo;
+  }
+  for(let j=0;j<15;j++)if(!joint(j)&&!r.manual[j])r.points[j]=next[j]
+ }
+ for(const id of new Set(people.map(r=>r.group))){
+  const team=people.filter(r=>r.group===id),ref=team.find(automatic);
+  for(let j=0;j<15;j++)if(joint(j)){
+   let owner=team.find(x=>x.manual[j]);
+   if(!owner&&!ref)continue;
+   let n=owner?owner.points[j]:ref.auto[j];
+   for(let r of team){
+    if(n!==r.points[j]&&!legacy)clearReview(r,0);
+    r.points[j]=n;r.manual[j]=!!owner;
+   }
+  }
+ }
+}
+function sameGroupChanged(c,group,side=0){
+ for(let x of c.students.filter(v=>v.group===group))clearReview(x,side)
+}
+function staffEdit(j,x,manual=true){
+ let r=student(),side=+(j>=12),others=joint(j)?peers(r):[];
+ if(r.points[j]===x&&(r.manual[j]===manual||manual))return true;
+ if(others.some(v=>v.finished)&&!confirm('将同步调整同组共享分，组员也须重新确认。继续吗？'))return false;
+ if(r.finished&&!confirm('修改将撤销本次成绩确认，原记录保留。继续吗？'))return false;
+ for(let t of [r,...others]){
+  t.points[j]=x;t.manual[j]=manual;clearReview(t,side)
+ }
+ if(!r.submitted&&x!==null)r.submitted='线下批阅';
+ persist();return true
+}
+function resetMark(j){
+ let r=student();if(!r.auto||!staffEdit(j,r.auto[j],false))return;
+ if($('s'+j))$('s'+j).value=r.points[j]??'';
+ refreshScore()
+}
+function tryExample(){
+ let demo=db.courses.findIndex(c=>c.demo&&c.students.some(r=>r.sid==='D003'));
+ if(demo<0)return toast('未找到演示班。请在新标签页打开教学版。');
+ if(db.courses[demo]!==course())selectClass(demo);
+ pane=0;navi(1,students().findIndex(r=>r.sid==='D003'));
+}
+function goPending(){
+ let i=students().findIndex(r=>r.submitted&&!r.finished);if(course().demo){let p=students().findIndex(r=>r.submitted&&!r.finished&&r.auto&&r.auto[10]<10);if(p>=0)i=p}
+ if(i===-1)return toast('目前没有需要复核的作业。');
+ pane=students()[i].approvals[0]?1:0;navi(1,i)
+}
+function dashboardReview(){
+ const rs=students(),count=rs.filter(automatic).length,pending=rs.filter(r=>r.submitted&&!r.finished),keys=new Set(pending.filter(r=>automatic(r)&&!preFor(r)?.key).map(r=>r.group)).size;
+ return '<section class="workflow above"><div class="row"><span class="stamp">'+ic('rule')+'</span><div><b>机器初评完成 '+count+' 份　<span>·</span>　待教师复核 '+pending.length+' 份</b><small>'+(keys?keys+' 组尚无教师实测值，先核实再定分。':count?'仅教师确认的成绩计入均分。':'导入个人作业后，按 15 项标准自动初评。')+'</small></div></div><div class="actions">'+btn('初评规则','navi(3)','','link')+(pending.length?btn('开始复核','goPending()','','primary'):'')+'</div></section>'
+}
+function autoItem(r,z,j){
+ if(!z)return '';
+ const q=z.marks[j],v=q.value;
+ return '<div class="calcitem"><div class="between"><details><summary>机器初评　<b>'+(v??'待核')+(v==null?'':' / '+maxima[j])+'</b>　查看依据</summary><div class="checks">'+q.rows.map(x=>'<div class="rubrow"><span>'+esc(x.name)+'</span><b class="'+(x.got===x.n?'green':'ambertext')+'">'+x.got+' / '+x.n+'</b></div>').join('')+(q.hint?'<small>'+esc(q.hint)+'</small>':'')+'</div></details><span id="adj'+j+'"></span></div></div>'
+}
+function notesView(r,z){
+ let checks=z?.flags[pane]||[];
+ return '<section class="reviewnote"><div class="between"><b>'+(pane?'DFT 计算':'模型预测')+' · 教师复核</b>'+(z?'<span class="badge b4">初评 '+partVal(pane?r.auto.slice(12):r.auto.slice(0,12))+' / '+(pane?20:80)+'</span>':'')+'</div><p>'+(pane?'核对结构、参考态、原始输出及化学解释。':'核实原文、训练范围、预测提交时间及统一基线。')+' 文字仅检查作答线索。</p>'+(checks.length?'<ul>'+checks.map(q=>'<li>'+esc(q)+'</li>').join('')+'</ul>':'')+(pane===0&&preFor(r)?btn(preFor(r).key?'核对教师答案':'录入教师实测值','truthEdit()','edit',''):'')+'</section>'
+}
+function reviewTools(r){
+ let h='<div class="reviewsteps"><div class="between"><b>人工复核</b><small id="steps"></small></div><div class="two gap">';
+ for(let j=0;j<2;j++)h+='<button id="rev'+j+'" class="revbtn" onclick="approvePart('+j+')"></button>';
+ h+='</div><small id="partguide"></small></div>';
+ return h
+}
+function refreshReview(r){
+ if(!$('steps'))return;
+ let flags=r.approvals,done=flags.filter(Boolean).length;
+ $('steps').textContent=done+' / 2 模块';
+ for(let i=0;i<2;i++){
+  let b=$('rev'+i);
+  b.textContent=(i?'DFT':'模型')+(flags[i]?' 已复核':i===pane?' 核对完成':' 去复核');
+  b.className='revbtn '+(flags[i]?'accepted':i===pane?'active':'');
+  b.setAttribute('aria-label',b.textContent)
+ }
+ let changed=r.auto?r.points.filter((v,i)=>v!==r.auto[i]).length:0;
+ $('partguide').textContent=done===2?'两项已核对，可确认成绩。':'查看本模块作答和初评分，再点“核对完成”。';
+ $('draftLabel').textContent=(r.finished?'已确认':'复核草稿')+(changed?' · 调整 '+changed+' 项':'');
+ $('marknote').textContent=changed?'本次调整 '+changed+' 项，请简述原因':'调分说明（选填）';
+ $('markmemo').readOnly=!!r.finished;
+ if($('comment'))$('comment').readOnly=!!r.finished;
+ for(let j=0;j<15;j++)if($('adj'+j))$('adj'+j).innerHTML=r.manual[j]?'<span class="changed">人工</span> '+btn('恢复初评','resetMark('+j+')','','link'):'';
+ $('completegrade').textContent=r.finished?'重新复核':'确认成绩';
+ $('completegrade').className=done===2&&!r.finished?'primary':'';
+ $('hint').textContent=r.finished?'已确认 · '+r.finished:done===2?'请核对分数及评语后确认。':'复核完成前，草稿不计入正式成绩。'
+}
+function approvePart(i){
+ const r=student();
+ if(i!==pane)return setPane(i);
+ if(r.finished||r.approvals[i])return toast('模块已复核。改分会自动撤销对应确认。');
+ const j=r.points.findIndex((v,k)=>v==null&&+(k>=12)===i);
+ if(j>=0){$('s'+j).focus();return toast('请先核定「'+keyname(j)+'」的分数。')}
+ if(!r.submitted)return toast('请先导入个人作业或录入线下评分。');
+ let issues=automatic(r)?evaluateWork(r,course()).flags[i]:[];
+ let name=i?'DFT 计算':'模型预测';
+ modal('复核'+name,'<p><b>'+esc(r.name)+'　'+(i?df(r)+' / 20':ml(r)+' / 80')+'</b></p><p>'+(i?'请核对计算输出、收敛、能量参照和解释。':'请核对文献依据、调参记录、论文分组、基线和实测来源。')+'</p>'+(issues.length?'<div class="notice advice">'+issues.map(esc).join('<br>')+'</div>':'')+'<p>点击下方按钮，表示已根据原始作业核对该模块的分数。</p>',btn('返回检查','closeD()')+'<button id="signoff" class="primary">已核对'+name+'</button>');
+ $('signoff').onclick=()=>{r.approvals[i]=date();persist();closeD();if(!r.approvals[1-i])setPane(1-i);else{refreshScore();toast('两项均已复核，请最后确认成绩。')}}
+}
+function finalize(){
+ const r=student();if(r.finished){if(!confirm('原确认记录保留。是否重新批阅？'))return;clearReview(r);r.note='';persist();render();return}
+ if(!r.submitted)return toast('尚未提交作业。');
+ let j=r.points.indexOf(null);
+ if(j>=0){if(pane!==+(j>=12))setPane(+(j>=12));$('s'+j).focus();return toast('请补全「'+keyname(j)+'」的分数。')}
+ let k=r.approvals.findIndex(x=>!x);
+ if(k>=0){if(k!==pane)setPane(k);$('rev'+k).focus();return toast('请先完成人工复核。')}
+ let diff=r.auto?r.points.map((v,i)=>v!==r.auto[i]?keyname(i)+'　'+(r.auto[i]??'待核')+' → '+v:'').filter(Boolean):[];
+ if(diff.length&&!tex(r.note)){$('markmemo').focus();return toast('调整过机器分数，请填写调分说明。')}
+ modal('确认正式成绩','<p>'+esc(r.name)+' · '+esc(r.sid)+'　'+esc(r.group)+' 组</p><div class="notice confirm"><b>模型 '+ml(r)+' ＋ DFT '+df(r)+' ＝ '+total(r)+' 分</b></div>'+(diff.length?'<p>人工调整</p><div class="notice">'+diff.map(esc).join('<br>')+'</div><p class="wrap">'+esc(r.note)+'</p>':'')+'<p>确认后计入当前练习班的模拟成绩册。</p>',btn('返回','closeD()')+'<button class="primary" id="publish">确认入册</button>');
+ $('publish').onclick=()=>{
+  r.finished=date();r.legacy=false;
+  r.events.push({time:r.finished,model:r.approvals[0],dft:r.approvals[1],points:[...r.points],auto:r.auto?[...r.auto]:null,note:r.note,feedback:r.feedback,source:preFor(r)?.key?'教师核准':automatic(r)?'学生填报或人工核查':'线下批阅',policy:{...policy(course())}});
+  persist();closeD();render();toast(r.name+' · '+total(r)+' 分，已确认')
+ }
+}
+function eventList(r){
+ if(!r.events.length)return '';
+ return '<details class="gap"><summary>历次确认记录 · '+r.events.length+'</summary>'+[...r.events].reverse().map(v=>'<div class="evidence"><b>'+esc(v.time)+' · '+sum(v.points)+' 分</b><p>'+esc(v.source)+'　'+esc(v.note)+'</p><p>'+esc(v.feedback)+'</p><details><summary>分项分数</summary>'+v.points.map((x,j)=>'<div class="rubrow"><span>'+keyname(j)+'</span><b>'+(v.auto?.[j]??'—')+' → '+x+'</b></div>').join('')+'</details></div>').join('')+'</details>'
+}
+function rulesUI(){
+ let c=course();
+ return '<section class="box above"><div class="between"><h2>机器初评规则</h2>'+btn('设置表现分','editRule()','edit')+'</div><p class="gap">'+ruleNote(c)+'</p><p class="muted gap">按提交的首次预测复算，优先使用教师核准实测。文本仅检查证据线索，真实性与化学判断由教师复核。缺少可配对数据时，留出表现单独待核。可导出下方全部小项的初评标准。</p><div class="actions gap">'+btn('导出初评标准 CSV','ruleCSV()','down')+'</div></section>'
+}
+function editRule(){
+ let c=course(),p=policy(c);
+ modal('设置本班预测表现分','<p>仅作用于模型最终结果中的 12 分。建议开课前设定，按目标和单位分班。</p><div class="two"><label class="field">满分降幅（%）<input id="drop" inputmode="decimal" value="'+p.target+'"></label><label class="field">1 分允许升幅（%）<input id="rise" inputmode="decimal" value="'+p.limit+'"></label></div><div class="notice advice">标准变更后，本班已交作业的模型部分需重新复核。保留人工改分和历次确认记录。</div><p id="ruleError" class="warn"></p>',btn('取消','closeD()')+btn('保存并重评','saveRule()','','primary'))
+}
+function saveRule(){
+ let c=course(),p=policy(c),a=tex($('drop').value),b=tex($('rise').value);
+ if(!validN(a)||!validN(b)||+a<=0||+a>100||+b<0||+b>100)return $('ruleError').textContent='降幅须大于 0 且不超过 100，升幅为 0 至 100。';
+ if(p.target===+a&&p.limit===+b)return closeD();
+ if(c.students.some(automatic)&&!confirm('是否按新标准重评本班所有已交作业？模型分需重新复核。'))return;
+ c.policy={target:+a,limit:+b};
+ for(let r of students().filter(automatic))clearReview(r,0);
+ prep(c);persist();closeD();render();toast('已保存本班评分规则。')
+}
+function ruleCSV(){
+ let q=evaluateWork({answers:{},group:'',name:'',steps:[]},{students:[],pre:[],policy:policy(course())});
+ csvOut(course().title+'_初评标准.csv',[['模块','小项','满分','检查点','检查点分值','复核要求'],...q.marks.flatMap((m,j)=>m.rows.map(x=>[rubric[Math.floor(j/3)][0],keyname(j),maxima[j],x.name.replace('　未填 / —',' 与复算值一致'),x.n,j===9?ruleNote(course()):rubric[Math.floor(j/3)][3][j%3][2]]))])
+}
+function exportReviews(){
+ const data=[['班级','学号','姓名','组号','状态','模块','小项','满分','机器初评','教师草稿','确认分','人工调整','初评依据','核查提示','初评时间','模块复核时间','调分说明','确认时间','教师评语']];
+ for(let r of students().filter(x=>x.submitted)){
+  let z=automatic(r)?evaluateWork(r,course()):null;
+  for(let j=0;j<15;j++){
+   let q=z?.marks[j];
+   data.push([course().title,r.sid,r.name,r.group,statusNames[state(r)],rubric[Math.floor(j/3)][0],keyname(j),maxima[j],r.auto?.[j],r.points[j],r.finished?r.points[j]:null,r.manual[j]?'是':'否',q?q.rows.map(x=>x.name+' '+x.got+'/'+x.n).join(' | ')+' '+q.hint:'线下批阅',z?.flags[+(j>=12)].join(' '),r.marked,r.approvals[+(j>=12)],r.note,r.finished,r.feedback])
+  }
+ }
+ if(data.length===1)return toast('还没有交回作业。');
+ csvOut(course().title+'_复核明细.csv',data)
+}
+function validateMeta(c,copy){
+ if(c.policy){let {target,limit}=c.policy;if(!Number.isFinite(target)||!Number.isFinite(limit)||target<=0||target>100||limit<0||limit>100)throw Error('初评阈值无效。');copy.policy={target,limit}}
+ const ok=(a,allowNull=true)=>Array.isArray(a)&&a.length===15&&a.every((x,i)=>(allowNull&&x===null)||Number.isFinite(x)&&x>=0&&x<=maxima[i]);
+ for(let [i,r] of copy.students.entries()){
+  const x=c.students[i];recordMeta(r);
+  if(!x.manual){r.manual=r.points.map(v=>v!==null);if(x.finished){r.legacy=true;r.approvals=[r.finished,r.finished]}continue}
+  if(!Array.isArray(x.manual)||x.manual.length!==15||x.manual.some(k=>typeof k!=='boolean')||!Array.isArray(x.approvals)||x.approvals.length!==2||x.finished&&!x.approvals.every(tex)||x.auto&&!ok(x.auto))throw Error('复核状态有误。');
+  r.manual=x.manual;r.approvals=x.approvals.map(tex);r.auto=x.auto||null;r.legacy=!!x.legacy;r.note=tex(x.note);r.marked=tex(x.marked);r.ver=tex(x.ver);
+  r.events=(x.events||[]).map(e=>{if(!ok(e.points,false)||e.auto&&!ok(e.auto))throw Error('历史成绩无效。');return {time:tex(e.time),source:tex(e.source),model:tex(e.model),dft:tex(e.dft),feedback:tex(e.feedback),points:e.points,auto:e.auto||null,note:tex(e.note),policy:e.policy}})
+ }
+ prep(copy,!c.students.some(s=>s.manual));
+}
+
+
+db=getLocal(K);
+if(!db){
+ db=initial();
+ let c=course();for(const p of c.pre)if(p.group!=='02'){p.key='P4,A,57\nP4,B,75\nP5,C,45';p.verified='演示核准'}
+ prep(c);
+ for(let r of c.students.slice(4,8)){r.approvals=['示例','示例'];r.finished='示例已确认';r.feedback='同一材料的分组清楚。请结合原图检查缺失的说明。';r.events.push({time:r.finished,model:r.approvals[0],dft:r.approvals[1],points:[...r.points],auto:[...r.auto],source:'虚构示例',feedback:r.feedback,note:'',policy:{...policy(c)}})}
+}else for(let c of db.courses)prep(c);
+persist();render();
+</script></body></html>
