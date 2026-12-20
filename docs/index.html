@@ -1,0 +1,209 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta name="description" content="核对催化文献的样品、实验条件、计量基准与图表出处。提供铜锌催化和氨选择性催化还原两组教学示例。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; object-src blob:; frame-src blob:; base-uri 'none'; form-action 'none'">
+<title>催化文献工作台 · 教学版</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:light;--blue:#174cc1;--navy:#122446;--soft:#526586;--line:#dbe3ef;--sky:#edf4ff;--bg:#f4f7fb;--green:#136b5b;font:16px/1.6 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--navy);background:var(--bg);font-variant-numeric:tabular-nums}
+body,h1,h2,h3,p{margin:0}header{background:#fff;border-bottom:1px solid var(--line)}header>div,main,footer{width:min(1320px,94%);margin:auto}header>div,.flex,.bar,.tabs,.line,.title,nav,button{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.bar,.title,header>div{justify-content:space-between}header>div{min-height:74px;padding:10px 0}.brand{font-weight:700;font-size:1.19rem}.brand small,.chip{font-weight:500;font-size:.875rem;background:var(--sky);color:var(--blue);padding:3px 9px;border-radius:5px}.brand svg{width:39px;height:39px}
+button,select,input,textarea{font:inherit;font-size:.94rem;color:inherit;border:1px solid #ccd7e7;border-radius:8px;background:#fff;padding:9px 13px;min-width:0}select,input,textarea{width:100%}input,textarea{color:#0f264e}input::placeholder,textarea::placeholder{color:#667a94;font-size:.875rem}select{cursor:pointer;appearance:none;background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cpath d='M2 5l5 5 5-5' stroke='%23495f83' stroke-width='1.7' fill='none'/%3E%3C/svg%3E") right 11px center no-repeat;padding-right:32px}button{white-space:nowrap;justify-content:center;cursor:pointer;font-weight:550;line-height:1.5}button:hover{background:#eef4fc;border-color:#9aafce}button.plain{border-color:transparent;color:var(--blue);background:none}button.plain:hover{background:#edf3ff}button.primary{background:var(--blue);color:white;border-color:var(--blue)}button.primary:hover{background:#123887}button:disabled{opacity:.55;cursor:default}button:focus-visible,input:focus,textarea:focus,select:focus{outline:3px solid #99bcff;outline-offset:1px}button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}
+.title{margin:25px 0 20px}.title h1{font-size:1.75rem;letter-spacing:-.6px}p{color:#445676;line-height:1.75}small,.meta{display:block;color:var(--soft);font-size:.875rem}h2{font-size:1.16rem}h3{font-size:1rem}nav{padding:4px;background:#e6ecf6;border-radius:11px;gap:3px}nav button{border:none;background:none;color:#415576;padding:8px 16px}nav .on{color:var(--blue);background:white;box-shadow:0 1px 3px #14284d18}.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}.card{min-width:0;border:1px solid var(--line);background:white;border-radius:15px;box-shadow:0 4px 15px #12244604}.pad{padding:21px 23px}.card>.bar:first-child{padding:15px 22px;border-bottom:1px solid var(--line);min-height:67px}.paper{background:#f2f5fa;padding:18px 18px 0;border-bottom:1px solid var(--line)}.sheet{background:#fff;border:1px solid #d6dfeb;border-radius:4px 4px 0 0;padding:26px 22px;border-bottom:0;box-shadow:0 -1px 8px #22325005}.paper .meta{display:flex;justify-content:space-between;color:#556780;gap:8px;flex-wrap:wrap}.sheet h3{margin:14px 0 6px;font:700 1.23rem/1.5 Georgia,"Songti SC",SimSun,serif}.sheet p{margin-bottom:16px}.sheet .cap{margin:16px 0 8px;font-size:.9rem}.scroller{overflow:auto;max-width:100%}table{border-collapse:collapse;width:100%;text-align:left;font-size:.9rem;white-space:nowrap}td,th{padding:12px 11px;border-bottom:1px solid var(--line)}th{font-weight:600;background:#f5f8fc;color:#495e7d}td button{padding:3px 6px;font-size:.875rem}.sheet table{border-top:2px solid #374966;border-bottom:2px solid #374966}.sheet th{background:white;color:#1e3454;border-color:#657591}.sheet td,.sheet th{text-align:center;padding:9px 7px}.sheet td:first-child,.sheet th:first-child{text-align:left}.sheet tr.chosen{background:#edf4ff}.sheet tr.chosen td:first-child{box-shadow:inset 3px 0 var(--blue);color:var(--blue);font-weight:650}.sheet .foot{margin-top:12px}.callout{padding:18px 22px;display:grid;gap:10px;grid-template-columns:22px 1fr;align-items:start}.callout b{color:var(--blue)}.callout p{font-size:.95rem}.light{background:#e9f1ff;color:var(--blue);border-radius:50%;text-align:center;font-weight:bold;font-family:Georgia}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}.wide{grid-column:1/-1}label{font-weight:550;font-size:.875rem;display:block;color:#384e6e}label input,label select,label textarea{margin-top:4px;font-weight:400;display:block}.result{margin:16px 0;padding:14px 16px;background:#ecf7f4;border:1px solid #cce9df;border-radius:9px;color:var(--green)}.result strong{font-size:1.18rem;overflow-wrap:anywhere}.result small{color:inherit;margin-top:4px}.notice{color:#835017;background:#fffaec;border-color:#fde0af}.book{margin:20px 0}.book .scroller{border-radius:0 0 15px 15px}.empty{padding:28px;text-align:center;color:var(--soft)}.pill{display:inline-block;font-size:.875rem;border-radius:5px;padding:2px 9px;color:var(--green);background:#edf8f5}.pill.notice{color:#835017;background:#fff5e3}.book td:first-child,.book th:first-child{padding-left:22px}.book td:last-child{padding-right:22px}.book td{max-width:300px;white-space:normal;overflow-wrap:anywhere}.actions{display:flex;gap:6px}.book input,.book select{width:auto;max-width:100%;padding:6px 10px}.danger{color:#9e352e}.book .pill{white-space:nowrap}.recordActions{gap:6px}footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.875rem;color:var(--soft);padding:0 0 34px}dialog{width:min(94vw,680px);max-height:90vh;padding:23px;border:none;border-radius:14px;color:inherit}dialog::backdrop{background:#0b1a3e73}dialog p,dialog h3{margin:13px 0}textarea{resize:vertical}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#13294f;color:#fff;padding:12px 20px;border-radius:8px;width:max-content;max-width:94%;box-shadow:0 4px 16px #14284d20;pointer-events:none}.toast:empty,[hidden]{display:none!important}.toolbox{padding:20px;background:#eef3fa;display:grid;gap:13px}object{height:61vh;background:#fff;width:100%;border-radius:8px}#fileLabel{overflow-wrap:anywhere}.subtle{font-size:.875rem;padding:6px 9px}#batchError{max-height:142px;overflow:auto}.sheet button{color:var(--blue);font-weight:600;border:none;background:transparent;text-decoration:underline;text-underline-offset:3px}#saveLine{align-items:center}.export{white-space:nowrap}.sheet h3,.sheet p{overflow-wrap:anywhere}
+@media(max-width:1030px){.grid{gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pad,.sheet,.card>.bar:first-child{padding:15px}.paper{padding:11px 11px 0}.sheet td,.sheet th{padding:8px 5px}.fields{gap:10px}.book input{width:170px}}
+@media(max-width:850px){.grid{grid-template-columns:minmax(0,1fr);gap:16px}main,header>div,footer{width:93%}.title{margin:18px 0 14px}.title h1{font-size:1.45rem}.sheet h3{margin-top:9px}.sheet p{margin-bottom:10px}.sheet button{min-width:45px}.sheet .scroller{margin:0 -5px}nav{max-width:100%;gap:1px}nav button{font-size:.875rem;padding:8px 10px}header>div{gap:5px}header button{font-size:.875rem;padding:6px 8px}header .flex{gap:4px}.brand{font-size:1.06rem}.brand svg{width:32px;height:32px}.sheet .meta{font-size:.81rem}.book .flex{width:100%}.book input{width:100%}.book .bar{gap:10px}.callout{padding:15px}.book td{white-space:nowrap}.sheet .cap{margin-top:10px}.title p{font-size:.94rem}.pad{padding:15px}.book .bar .flex{flex-wrap:nowrap}.book .bar select{max-width:36%}.book .bar input{flex:1;min-width:0}.meta{overflow-wrap:anywhere}.sheet{padding:14px}.sheet table{font-size:.84rem}.result strong{font-size:1rem}dialog{padding:17px}}
+</style></head><body>
+<header><div><div class="flex brand"><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#174cc1"/><g fill="none" stroke="white" stroke-width="2.2"><path d="M10 16 21 9l12 7v13l-12 6-11-6zM10 16l12 7 11-7M22 23v12"/></g><circle cx="10" cy="16" r="4" fill="#98dfef"/><circle cx="22" cy="23" r="4.3" fill="white"/><circle cx="33" cy="29" r="4" fill="#a3e5ce"/></svg>催化文献工作台 <small>教学版</small></div><div class="flex"><button class="plain" onclick="help()">使用说明</button><button onclick="batch()"><svg viewBox="0 0 24 24"><path d="M12 4v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>批量导入</button><button class="primary" onclick="exportNow()"><svg viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>导出 CSV</button></div></div></header>
+<main><div class="title"><div><h1>从原表核对催化数据</h1><p>对照样品、反应条件和计算基准，再将读数存入记录表。</p></div>
+<nav aria-label="切换资料"><button onclick="openSrc(0)">Cu–Zn 示例</button><button onclick="openSrc(1)">NH₃-SCR 示例</button><button onclick="openSrc(2)">我的文献</button></nav></div>
+<div class="grid"><section class="card"><div class="bar"><h2 id="docHead">原始资料</h2><span class="chip" id="sourceTag">模拟数据</span></div>
+<div id="example"></div><div id="mine" hidden><div class="toolbox">
+<div class="bar"><button onclick="$('pdf').click()">选择本地 PDF</button><button onclick="batch()">粘贴数据表</button></div>
+<input hidden type="file" id="pdf" accept="application/pdf,.pdf"><small id="fileLabel">仅在本机预览。也可直接对照手边的论文填写记录。</small><div id="viewer"></div>
+<label>原文摘录或实验笔记<textarea id="excerpt" rows="6" placeholder="在这里粘贴原表附近的文字，识别 DOI、图表编号以及温度和压力。"></textarea></label><button onclick="extract()">识别来源与条件</button></div>
+<div class="callout"><span class="light">i</span><p>对照正文和补充材料，同一次测量沿用相同编号。保留原始数值和单位，必要时在备注中写明换算依据。</p></div></div></section>
+<section class="card" id="record"><div class="bar"><h2 id="formHead">核对记录</h2><button class="plain subtle" onclick="blank()">新建空白记录</button></div>
+<form id="entry" class="pad" autocomplete="off"><div class="fields" id="fields"></div><div id="check" class="result" aria-live="polite"></div>
+<div class="bar" id="saveLine"><label style="display:flex;gap:7px;align-items:center"><input type="checkbox" id="ack" style="width:17px;height:17px;margin:0;accent-color:var(--blue)">已按原文核对</label><div class="flex recordActions"><button type="button" hidden id="cancel" onclick="openSrc(mode)">取消编辑</button><button type="submit" class="primary" id="save">保存记录</button></div></div>
+</form></section></div>
+<section class="card book" id="book"><div class="bar"><div class="flex"><h2>记录表</h2><small id="counts"></small></div><div class="flex"><input type="search" id="search" placeholder="筛选来源、样品或指标" aria-label="筛选记录"><select id="filter" aria-label="筛选核对状态"><option value="">全部状态</option><option>待复核</option><option>已核对</option></select></div></div><div class="scroller"><table><thead><tr><th>来源 / 编号</th><th>样品</th><th>指标</th><th>原始读数</th><th>统一结果</th><th>状态</th><th>操作</th></tr></thead><tbody id="data"></tbody></table></div></section>
+</main><footer><span>催化文献工作台 · 教学版 1.0　｜　Cu–Zn 与 NH₃-SCR</span><span>记录仅保留在当前页面，关闭前请导出。</span></footer>
+<dialog id="box"><div class="bar"><h2 id="boxTitle"></h2><button class="plain" onclick="$('box').close()">关闭</button></div><div id="detail"></div></dialog><div class="toast" role="status" id="toast"></div>
+<script>
+
+const $=s=>document.getElementById(s),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const choices=['甲醇质量产率','CO₂ 转化率','甲醇选择性','CO 选择性','NO 转化率','NOₓ 转化率','N₂ 选择性'];
+const cat='g/(kg催化剂·h)',gg='g/(g催化剂·h)',cu='g/(g铜·h)',kgcu='g/(kg铜·h)',surface='g/(g表面铜·h)',mg='mg/(g催化剂·h)';
+const rates=[gg,cat,mg,cu,kgcu,surface],pcs=['%','小数比例'];
+const sys=['Cu–Zn','NH₃-SCR'],data=[],column=[['ref','论文题名或 DOI'],['loc','原文位置'],['sample','样品'],['id','测量编号'],['cond','反应条件'],['sys','体系'],['target','指标'],['raw','原始数值'],['unit','原单位'],['fraction','成品铜质量分数（%）'],['basis','计量或检测依据'],['note','复核备注']];
+let mode=0,editing=-1,exampleNo=0,sourceURL='',timer;
+const simA=[['CZ-A','220','0.21'],['CZ-A','250','0.32'],['CZ-B','250','0.40']],simB=[['Z-1','200','420','280','20'],['Z-1','250','420','105','21'],['Z-2','250','420','84','42']];
+const isDemo=x=>/^教学模拟/.test(x.ref)||x.demo, keys=column.map(x=>x[0]),precision=v=>String(+v.toPrecision(10));
+function notify(s){clearTimeout(timer);$('toast').textContent=s;timer=setTimeout(()=>$('toast').textContent='',4000)}
+function modal(title,content){$('boxTitle').textContent=title;$('detail').innerHTML=content;if(!$('box').open)$('box').showModal()}
+function help(){modal('如何使用工作台','<h3>选择一种练习</h3><p>在模拟原表中点选一行，核对来源、测量编号和计算基准。铜锌案例换算甲醇质量产率，脱硝案例按进出口物种求总转化率。修改字段后需要重新确认。</p><h3>处理自己的文献</h3><p>切换至“我的文献”，可在支持 PDF 预览的浏览器中打开本机文件。也可并排阅读原文，将片段粘贴进来识别 DOI、图表号、温度与压力。识别结果要人工复核。复制表格可使用“批量导入”。</p><p>同一论文和测量编号下可保存不同指标，同一指标重复会提示。真实零值填 0，未报告留空。记录状态由读者自己确认。CSV 保留原值、原始单位、换算结果和备注。</p><h3>使用范围</h3><p>本页是本地文献处理平台的教学版，只提供来源定位、结构化录入、换算、复核与导出。示例全部虚构。全文检索、自动下载、图像识别、批量 PDF 提取和模型训练不在本页运行。</p><p>选择的 PDF 仅作浏览器本地预览。不要在共享电脑中留下自己的文件。记录随页面关闭而清空，离开前请导出。</p>')}
+function cleanRef(s){let x=s.trim().match(/10\.\d{4,9}\/[^\s，。；]+/i);return (x?x[0]:s).toLowerCase().trim().replace(/[.,;。]+$/,'').replace(/\s+/g,' ')}
+function identity(x){return JSON.stringify([cleanRef(x.ref),x.id.toLowerCase(),x.target])}
+function number(v){return /^[-+]?(?:\d+\.?\d*|\.\d+)(?:[Ee][+-]?\d+)?$/.test(v)&&Number.isFinite(Number(v))}
+function check(x){
+ let bad=message=>({error:message,why:message}),hold=why=>({hold:true,why});
+ if(!sys.includes(x.sys)||!choices.includes(x.target))return bad('体系或指标不在可选范围。');
+ let yieldRate=x.target===choices[0];
+ if(!(yieldRate?rates:pcs).includes(x.unit))return bad('请核对指标与原单位是否对应。');
+ if(!x.raw)return hold('原文未报告数值，保留空白。');
+ if(!number(x.raw))return bad('数值栏请填写一个数字，单位单独选择。');
+ let v=Number(x.raw);
+ if(v<0)return hold('原值为负，请核对方向和定义，暂不换算。');
+ if(!yieldRate){
+  if(x.unit===pcs[1])v*=100;
+  if(v>100)return hold('数值超出 0 至 100%，请核对单位。');
+  return {value:precision(v),unit:'%',why:x.unit===pcs[1]?'原比例乘以 100。请保留原文的分母定义。':'沿用百分数。请核对计量分母和检测物种。'}
+ }
+ if(x.unit===surface)return hold('按表面铜质量计。总铜含量不足以换算，需另核表面铜质量。');
+ let why='';
+ if(x.unit===cu||x.unit===kgcu){
+  if(!x.fraction)return hold('缺少成品实测铜含量。保留铜质量基准，不用投料比替代。');
+  if(!number(x.fraction)||+x.fraction<=0||+x.fraction>100)return bad('成品铜质量分数应大于 0 且不超过 100%。');
+  v=v*(+x.fraction/100)*(x.unit===cu?1000:1);
+  why=x.raw+' × '+x.fraction+'%'+(x.unit===cu?' × 1 000':'')+'。请核对铜含量测定依据。';
+ }else if(x.unit===gg){v*=1000;why=x.raw+' × 1 000。分母由克催化剂换成千克催化剂。'}
+ else why=x.unit===mg?'分子与分母同时换算，数值不变。':'原单位已按千克催化剂计。';
+ if(!Number.isFinite(v))return bad('数值超出计算范围，请核对。');
+ return {value:precision(v),unit:cat,why}
+}
+function reviewable(x,y){return !y.hold&&!y.error&&x.cond&&x.basis&&x.sample&&x.loc&&x.ref&&x.id}
+function options(a,s){return a.map(x=>'<option'+(x===s?' selected':'')+'>'+esc(x)+'</option>').join('')}
+const hint={ref:'论文题名或 DOI',loc:'如表 3，第 5 页',id:'如 M01',sample:'原文样品名称',cond:'温度、压力、进料、空速等',raw:'未报告请留空',basis:'注明质量基准、分母或检测物种',fraction:'只填成品实测值',note:'可选，注明分歧、缺失或推导依据'};
+function fill(x,i=-1){
+ editing=i;
+ $('fields').innerHTML=column.map(([k,t])=>{
+ let arr=k==='target'?choices:k==='unit'?(x.target===choices[0]?rates:pcs):k==='sys'?sys:null;
+ let input=arr?'<select id="'+k+'">'+options(arr,x[k])+'</select>':'<input maxlength="800" id="'+k+'" value="'+esc(x[k])+'" placeholder="'+esc(hint[k])+'">';
+ return '<label class="'+(['cond','basis','note','fraction'].includes(k)?'wide':'')+'" id="field'+k+'">'+t+input+'</label>'
+ }).join('');
+ $('ack').checked=!!x.confirmed;
+ $('formHead').textContent=i<0?'核对记录':'编辑记录';
+ $('save').textContent=i<0?'保存记录':'保存修改';$('cancel').hidden=i<0;
+ $('target').onchange=()=>{$('unit').innerHTML=options($('target').value===choices[0]?rates:pcs);refresh()};
+ refresh()
+}
+function current(){
+ let x=Object.fromEntries(keys.map(k=>[k,$(k).value.trim()]));
+ if(![cu,kgcu].includes(x.unit))x.fraction='';
+ x.demo=editing>=0?isDemo(data[editing]):mode<2;
+ return x
+}
+function refresh(){
+ let x=current(),r=check(x);
+ $('fieldfraction').hidden=![cu,kgcu].includes(x.unit);
+ let can=reviewable(x,r);
+ $('check').className='result '+(!can?'notice':'');
+ $('check').innerHTML='<strong>'+(r.error?'请核对输入':r.hold?'暂不换算':esc(r.value+' '+r.unit))+'</strong><small>'+esc(r.why)+(!can&&!r.hold&&!r.error?' 补全来源、位置、样品、编号、条件和计量依据后可确认。':'')+'</small>';
+ $('ack').disabled=!can;if(!can)$('ack').checked=false
+}
+$('fields').oninput=()=>{$('ack').checked=false;refresh()};
+function sampleRow(i){
+ let isA=mode===0,v=(isA?simA:simB)[i];exampleNo=i;
+ let x={ref:'教学模拟 '+(isA?'A':'B'),loc:isA?'表 1':'表 2',sample:v[0],id:(isA?'A':'B')+'0'+(i+1),cond:v[1]+' ℃，'+(isA?'4.0 MPa，H₂/CO₂ = 3':'入口 NO 420 ppm，入口 NO₂ 0 ppm'),sys:sys[mode],target:isA?choices[0]:choices[5],raw:isA?v[2]:precision(100*(1-(+v[3]+ +v[4])/+v[2])),unit:isA?gg:'%',basis:isA?'每克成品催化剂每小时生成的甲醇质量':'等流量、同一干基，NOₓ 按 NO 与 NO₂ 之和计算',note:isA?'模拟表格，仅供练习。':'由进出口浓度计算。出口 NO '+v[3]+' ppm、NO₂ '+v[4]+' ppm。'};
+ fill(x);document.querySelectorAll('#example tbody tr').forEach((r,j)=>r.classList.toggle('chosen',i===j));
+ $('tip').textContent=isA?'用每克催化剂的读数乘以 1 000。若改按铜质量计，请先查成品铜含量。':'本行 NOₓ 转化率为 [1 − ('+v[3]+' + '+v[4]+') / '+v[2]+'] × 100%。只看 NO 会漏掉出口的 NO₂。';
+ if(innerWidth<850&&document.activeElement?.closest('#example'))$('record').scrollIntoView({block:'start'})
+}
+function blank(){mode=2;tabUI();fill({sys:sys[0],target:choices[0],unit:gg})}
+function tabUI(){
+ document.querySelectorAll('nav button').forEach((b,j)=>{b.className=j===mode?'on':'';b.setAttribute('aria-pressed',String(j===mode))});
+ $('docHead').textContent=mode===2?'对照原文':'原表预览';$('sourceTag').textContent=mode===2?'本地处理':'模拟数据';
+ $('example').hidden=mode===2;$('mine').hidden=mode!==2
+}
+function openSrc(k){
+ mode=k;if(k===2)return blank();tabUI();let isA=k===0;
+ $('example').innerHTML='<div class="paper"><article class="sheet"><div class="meta"><span>教学模拟 '+(isA?'A':'B')+'　/　'+(isA?'Cu–Zn':'NH₃-SCR')+'</span><span>仅供练习</span></div><h3>'+(isA?'铜锌催化剂上二氧化碳加氢制甲醇':'氨选择性催化还原中的氮氧化物检测')+'</h3><p>'+(isA?'在 4.0 MPa、氢气与二氧化碳摩尔比为 3 的条件下，测定两种催化剂的甲醇生成速率。':'进出口按相同干基流量计算，入口 NO₂ 浓度为零。出口同时测定 NO 和 NO₂。')+'</p><div class="cap"><b>'+(isA?'表 1　不同温度下的甲醇质量产率':'表 2　进出口气体浓度（ppm）')+'</b></div><div class="scroller"><table><thead><tr>'+(isA?['样品','温度 / ℃','产率 ¹','']:['样品','℃','入口 NO','出口 NO','出口 NO₂','']).map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+(isA?simA:simB).map((v,i)=>'<tr>'+v.map(n=>'<td>'+n+'</td>').join('')+'<td><button onclick="sampleRow('+i+')" aria-label="选取第'+(i+1)+'行">选取</button></td></tr>').join('')+'</tbody></table></div><small class="foot">'+(isA?'¹ 产率单位为 g 甲醇 /（g 催化剂 · h），按成品催化剂质量计。':'本例中 NOₓ 指 NO 与 NO₂ 的总和。')+'</small></article></div><div class="callout"><span class="light">i</span><div><b>核对提示</b><p id="tip"></p></div></div>';
+ sampleRow(0)
+}
+function extract(){
+ let t=$('excerpt').value.trim();if(!t)return notify('请先粘贴一段原文。');
+ let find=re=>Array.from(new Set(t.match(re)||[]));
+ let ref=find(/10\.\d{4,9}\/[^\s，。；]+/ig),location=find(/(?:图|表|Fig(?:ure)?\.?|Table)\s*[Ss]?\d+[a-z]?/gi),temp=find(/[-+]?\d+(?:\.\d+)?\s*(?:℃|°\s*C|K\b)/gi),press=find(/\d+(?:\.\d+)?\s*(?:MPa|bar|kPa|atm)\b/gi);
+ let put=(k,x)=>{if(x.length===1&&!$(k).value.trim()){$(k).value=x[0].replace(/[.,;]+$/,'');return 1}return 0};
+ let count=put('ref',ref)+put('loc',location)+put('cond',temp.length>1||press.length>1?[]:[...temp,...press].length?[[...temp,...press].join('，')]:[]);
+ if(count)$('ack').checked=false;refresh();notify('已补入 '+count+' 个空栏。多处候选和已有内容需人工核对。')
+}
+$('pdf').onchange=()=>{
+ let f=$('pdf').files[0];if(!f)return;
+ if(!/\.pdf$/i.test(f.name)||f.type&&f.type!=='application/pdf')return notify('请选择 PDF 文件。');
+ if(sourceURL)URL.revokeObjectURL(sourceURL);
+ sourceURL=URL.createObjectURL(f);
+ $('fileLabel').textContent=f.name+' · 如设备不支持嵌入预览，请在本机阅读器打开。';
+ $('viewer').innerHTML='<object type="application/pdf" data="'+sourceURL+'">当前设备无法内嵌 PDF，请在本机另行打开原文。</object>'
+}
+function validate(x){
+ if(!x.ref||!x.loc||!x.id||!x.sample)return '请填写文献、原文位置、测量编号及样品。';
+ return check(x).error||''
+}
+$('entry').onsubmit=e=>{
+ e.preventDefault();let x=current(),msg=validate(x);if(msg)return notify(msg);
+ if(data.some((y,j)=>j!==editing&&identity(x)===identity(y)))return notify('该文献中相同测量编号的同一指标已存在。请编辑原记录。');
+ x.confirmed=$('ack').checked&&!!reviewable(x,check(x));
+ if(editing===-1)data.push(x);else data[editing]=x;
+ $('search').value='';$('filter').value='';draw();fill(x);$('ack').checked=false;
+ notify(x.confirmed?'已存为核对记录。':'已保存，状态为待复核。');$('book').scrollIntoView({block:'nearest'})
+};
+function editRow(i){let x=data[i];mode=isDemo(x)?(x.sys===sys[0]?0:1):2;openSrc(mode);if(mode<2&&/^[AB]0[1-3]$/.test(x.id))sampleRow(Number(x.id.slice(-1))-1);fill(x,i);$('record').scrollIntoView({block:'start'})}
+function removeRow(i){if(!confirm('从当前页面移除此条记录？'))return;data.splice(i,1);if(editing===i)openSrc(mode);else if(editing>i)editing--;draw()}
+const state=x=>x.confirmed?'已核对':'待复核';
+function draw(){
+ let q=$('search').value.trim().toLowerCase(),f=$('filter').value;
+ $('counts').textContent=data.length+' 条 · 已核对 '+data.filter(x=>x.confirmed).length+' 条';
+ $('data').innerHTML=data.map((x,i)=>{
+ if(f&&state(x)!==f||q&&!keys.some(k=>x[k]?.toLowerCase().includes(q)))return '';
+ let y=check(x);
+ return '<tr><td>'+esc(x.ref)+'<small>'+esc(x.loc+' · '+x.id)+(isDemo(x)?' · 模拟':'')+'</small></td><td>'+esc(x.sample)+'</td><td>'+esc(x.target)+'</td><td>'+esc(x.raw?x.raw+' '+x.unit:'未报告')+'</td><td>'+esc(y.unit?y.value+' '+y.unit:'暂不换算')+'</td><td><span class="pill '+(x.confirmed?'':'notice')+'">'+state(x)+'</span></td><td><div class="actions"><button class="subtle" onclick="editRow('+i+')">编辑</button><button class="subtle danger" onclick="removeRow('+i+')">移除</button></div></td></tr>'
+ }).join('')||'<tr><td class="empty" colspan="7">'+(data.length?'没有匹配记录':'选取原表中的一行，核对后点击“保存记录”。')+'</td></tr>'
+}
+$('filter').onchange=draw;$('search').oninput=draw;
+
+const headers=column.map(x=>x[1]), headings=[...headers,'统一数值','统一单位','核对说明','核对状态','数据性质'];
+function quote(s){s=String(s??'');if(/^[\s]*[=+@-]/.test(s)&&!number(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
+function download(name,rows){
+ let a=document.createElement('a'),u=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(quote).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+ a.href=u;a.download=name+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),2500)
+}
+function exportNow(){
+ if(!data.length)return notify('记录表为空。请先保存一条记录。');
+ modal('导出记录表','<p>包含原始值、计量依据、统一结果、复核状态和数据性质。当前表内有 '+data.filter(isDemo).length+' 条模拟数据。</p><div class="bar"><button onclick="saveCSV(true)">仅导出已核对的非示例记录</button><button class="primary" onclick="saveCSV(false)">导出全部 '+data.length+' 条</button></div><p id="exportMsg"></p>')
+}
+function saveCSV(real){
+ let rs=real?data.filter(x=>!isDemo(x)&&x.confirmed):data;if(!rs.length){$('exportMsg').textContent='尚无符合条件的记录。';return}
+ download('催化文献记录_'+(real?'核对版':'全部'),[headings,...rs.map(x=>{let y=check(x);return [...keys.map(k=>x[k]),y.value,y.unit,y.why,state(x),isDemo(x)?'模拟数据':'自行录入']})]);$('box').close()
+}
+function batch(){
+ modal('批量导入','<p>从 Excel 复制含表头的记录，或选择 UTF-8 CSV。按模板填写，留空表示未报告。再次导入时按原始值重新计算，状态重置为待复核。</p><div class="bar"><button onclick="download(\'文献记录模板\',[headers])">下载空白模板</button><button onclick="$(\'fileCsv\').click()">打开 CSV</button></div><input type="file" hidden id="fileCsv" accept=".csv,.tsv,.txt"><label style="margin-top:14px">表格内容<textarea id="bulk" rows="5" placeholder="请连同表头一起粘贴"></textarea></label><details><summary>查看模板选项</summary><p>体系可填 '+sys.join('、')+'。指标可填 '+choices.join('、')+'。产率单位可填 '+rates.join('、')+'。其他指标单位可填 % 或小数比例。</p></details><p class="notice" id="batchError"></p><div class="bar"><small>单次最多 2,000 条</small><button class="primary" onclick="loadRows()">检查并导入</button></div>');
+ $('fileCsv').onchange=async()=>{let f=$('fileCsv').files[0];if(!f)return;if(f.size>5000000)return $('batchError').textContent='请拆成小于 5 MB 的文件。';$('bulk').value=await f.text()}
+}
+function parse(text){
+ let lines=[],arr=[],word='',inside=false,s=text.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n'),sep=s.split('\n')[0].includes('\t')?'\t':',';
+ if(s.length>5000000)throw Error('请分批导入。');
+ for(let i=0;i<=s.length;i++){
+ let c=s[i]??'\n';
+ if(c==='"'){if(inside&&s[i+1]==='"'){word+='"';i++}else if(inside||word==='')inside=!inside;else word+=c}
+ else if(!inside&&(c===sep||c==='\n')){arr.push(word.trim());word='';if(c==='\n'){if(arr.some(Boolean))lines.push(arr);arr=[]}}
+ else word+=c
+ }
+ if(inside)throw Error('请检查 CSV 引号是否成对。');
+ return lines
+}
+function loadRows(){
+ try{
+ let [head,...rows]=parse($('bulk').value);
+ if(!head||!headers.every(s=>head.includes(s))||new Set(head).size!==head.length)throw Error('表头缺项或重复，请使用空白模板。');
+ if(!rows.length||rows.length>2000)throw Error('一次请导入 1 至 2,000 条。');
+ let used=new Set(data.map(identity)),col=head.indexOf('数据性质'),next=[];
+ for(let [i,row]of rows.entries()){
+ let idx='第 '+(i+2)+' 行，';if(row.length!==head.length||row.some(v=>v.length>800))throw Error(idx+'列数不符或字段超过 800 字。');
+ let x=Object.fromEntries(column.map(([k,t])=>[k,row[head.indexOf(t)]]));x.demo=row[col]==='模拟数据';x.confirmed=false;
+ let bad=validate(x);if(bad)throw Error(idx+bad);
+ let k=identity(x);if(used.has(k))throw Error(idx+'同一来源、测量编号和指标重复。请先核查。');
+ used.add(k);next.push(x)
+ }
+ data.push(...next);$('box').close();$('search').value='';$('filter').value='';draw();notify('已导入 '+next.length+' 条待复核记录。');$('book').scrollIntoView()
+ }catch(e){$('batchError').textContent=e.message+' 本批尚未写入。'}
+}
+openSrc(0);draw();
+</script></body></html>
