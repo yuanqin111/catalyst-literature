@@ -4,7 +4,7 @@
 
 ## 在 Streamlit Community Cloud 启动
 
-登录 https://share.streamlit.io/ 后选择 Create app → Deploy a public app from GitHub。填写下表，Advanced settings 中选择 Python 3.12，Secrets 留空，点击 Deploy。
+登录 https://share.streamlit.io/ 后选择 Create app → Yup, I have an app. → Paste GitHub URL，粘贴 https://github.com/yuanqin111/catalyst-literature/blob/streamlit-classroom/streamlit_app.py 。也可手动填写下表，Advanced settings 中选择 Python 3.12，Secrets 留空，点击 Deploy。
 
 | 项目 | 填入内容 |
 |---|---|
